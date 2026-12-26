@@ -6,3 +6,4 @@
 - three.js r160: MIT (`lib/THREE-LICENSE.txt`)
 - 인물 기본 몸: MakeHuman CC0 1.0
 - 글꼴: Noto Serif KR에서 추린 글자, SIL Open Font License 1.1 (https://openfontlicense.org)
+- 혈맹원 초상화 16장: 직접 그림
