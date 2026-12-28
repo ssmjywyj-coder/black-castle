@@ -1,1 +1,33 @@
-{"appId":"com.ssmjywyj.bloodlord","appName":"혈맹주","webDir":"www","backgroundColor":"#0b0c0e","android":{"allowMixedContent":false,"backgroundColor":"#0b0c0e"},"ios":{"contentInset":"never","backgroundColor":"#0b0c0e","scrollEnabled":false},"plugins":{"SplashScreen":{"launchShowDuration":900,"launchAutoHide":true,"backgroundColor":"#0b0c0e","showSpinner":false,"androidScaleType":"CENTER_CROP"},"StatusBar":{"overlaysWebView":true,"style":"DARK","backgroundColor":"#0b0c0e"}}}
+{
+ "appId": "com.ssmjywyj.bloodlord",
+ "appName": "혈맹주",
+ "webDir": "www",
+ "backgroundColor": "#0b0c0e",
+ "android": {
+  "allowMixedContent": false,
+  "backgroundColor": "#0b0c0e"
+ },
+ "ios": {
+  "contentInset": "never",
+  "backgroundColor": "#0b0c0e",
+  "scrollEnabled": false
+ },
+ "plugins": {
+  "SplashScreen": {
+   "launchShowDuration": 900,
+   "launchAutoHide": true,
+   "backgroundColor": "#0b0c0e",
+   "showSpinner": false,
+   "androidScaleType": "CENTER_CROP"
+  },
+  "StatusBar": {
+   "overlaysWebView": true,
+   "style": "DARK",
+   "backgroundColor": "#0b0c0e"
+  },
+  "LocalNotifications": {
+   "smallIcon": "ic_stat_tower",
+   "iconColor": "#D0A45C"
+  }
+ }
+}

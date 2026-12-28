@@ -11,3 +11,8 @@ android/app/src/main/assets/public
 *.p12
 *.mobileprovision
 icons
+ios/App/CapApp-SPM/symlinks
+store
+*.p8
+*.keystore
+.env*

@@ -7,8 +7,8 @@ android {
         applicationId "com.ssmjywyj.bloodlord"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode((System.getenv("BL_BUILD") ?: "1").toInteger())
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +16,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // 서명 열쇠는 저장소에 없어요. GitHub 비밀 칸에 넣은 값이 있을 때만 서명해요
+    signingConfigs {
+        release {
+            if (System.getenv("BL_KEYSTORE")) {
+                storeFile file(System.getenv("BL_KEYSTORE"))
+                storePassword System.getenv("BL_STORE_PASS")
+                keyAlias System.getenv("BL_KEY_ALIAS")
+                keyPassword System.getenv("BL_KEY_PASS")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv("BL_KEYSTORE")) { signingConfig signingConfigs.release }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
