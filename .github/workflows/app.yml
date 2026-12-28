@@ -52,6 +52,7 @@ jobs:
           xcrun simctl install $D sim/Build/Products/Debug-iphonesimulator/App.app
           xcrun simctl launch $D com.ssmjywyj.bloodlord; sleep 45; xcrun simctl io $D screenshot shot1.png; sleep 30; xcrun simctl io $D screenshot shot2.png
           xcrun simctl spawn $D launchctl list | grep bloodlord
+          for i in 1 2; do sips -Z 700 -s format jpeg -s formatOptions 45 shot$i.png --out s$i.jpg >/dev/null; echo "SHOT$i:$(base64 -i s$i.jpg | tr -d '\n')"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: bloodlord-ios-shots, path: "shot*.png", retention-days: 14}
