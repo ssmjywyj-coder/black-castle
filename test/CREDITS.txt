@@ -1,0 +1,7 @@
+혈맹주
+- 악기 녹음: VSCO 2 Community Edition (Versilian Studios) — CC0 1.0. 곡은 이 게임용으로 새로 썼습니다.
+- 글꼴: Noto Serif CJK KR (Adobe, Google) — SIL Open Font License 1.1
+- 3D 라이브러리: three.js r160 — MIT License
+- 이야기, 원화, 챕터 대문 디자인: 한승수 대표 제공
+- 로고 '혈맹주'(assets/logo_red.webp): 한승수 대표 제공 은빛 로고를 붉은색으로 바꿈 (2026-12-27)
+- 앱 아이콘(icon180, icon192, icon512): 한승수 대표 제공 그림 (2026-12-27)
