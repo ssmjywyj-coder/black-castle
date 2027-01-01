@@ -6,8 +6,11 @@ for f in story.html CREDITS.txt privacy.html terms.html support.html; do if [ -f
 sed -i.bak 's/castletest_/castle_/g;s#<title>[^<]*</title>#<title>혈맹주</title>#;s#<meta name="robots"[^>]*>##' www/index.html
 if [ -f www/assets/cine.js ]; then sed -i.bak 's/castletest_/castle_/g' www/assets/cine.js; fi
 cp node_modules/@capacitor/core/dist/capacitor.js www/capacitor.js; cp native/native.js www/native.js
+# 광고: ADS=off(기본) | test(구글 시험용) | real(대표님 광고 번호, AD_UNIT_IOS·AD_UNIT_ANDROID)
+ADS=${ADS:-off}; case "$ADS" in off|test) ;; real) for u in "$AD_UNIT_IOS" "$AD_UNIT_ANDROID"; do echo "$u" | grep -qE '^ca-app-pub-[0-9]{16}/[0-9]+$' && ! echo "$u" | grep -q 3940256099942544 || { echo "진짜 광고 번호가 필요해요"; exit 1; }; done ;; *) echo "ADS는 off, test, real 중 하나"; exit 1 ;; esac
+sed "s#__ADS__#$ADS#;s#__AD_IOS__#${AD_UNIT_IOS:-}#;s#__AD_ANDROID__#${AD_UNIT_ANDROID:-}#" native/ads.js > www/ads.js
 python3 - <<'P'
 s=open('www/index.html').read();a='<head>';assert s.count(a)==1 and 'native.js' not in s
-open('www/index.html','w').write(s.replace(a,a+'<script src="capacitor.js"></script><script src="native.js"></script>'))
+open('www/index.html','w').write(s.replace(a,a+'<script src="capacitor.js"></script><script src="native.js"></script><script src="ads.js"></script>'))
 P
 find www -name '*.bak' -delete; grep -q 'native.js' www/index.html; ! grep -q castletest_ www/index.html; npx cap sync

@@ -6,14 +6,14 @@ on:
     inputs:
       game: {description: "게임 폴더 (test = 시험판, . = 운영판)", default: "test"}
 permissions: {contents: read}
-env: {GAME: "game/${{ inputs.game || 'test' }}"}
+env: {GAME: "game/${{ inputs.game || 'test' }}", ADS: test}
 jobs:
   android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: {ref: main, path: game}
+        with: {ref: ads, path: game}
       - uses: actions/setup-node@v4
         with: {node-version: 24}
       - uses: actions/setup-java@v5
@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: {ref: main, path: game}
+        with: {ref: ads, path: game}
       - uses: actions/setup-node@v4
         with: {node-version: 24}
       - run: npm ci && bash sync.sh "$GAME"
