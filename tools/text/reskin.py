@@ -170,6 +170,8 @@ IX=re.sub(r'<!-- 출처\(복사해서 고침.*?-->','''<!-- 출처
   · 그림·무늬·요괴: 직접 만듦 (tools/art) -->''',IX,flags=re.S)
 # 망가진 저장이 있어도 켜지게: 숫자 자리에 숫자가 아니거나 비어 있는 칸은 새 값으로 (바탕에도 있는 오류)
 IX=sub(IX,"if(o&&o.v===1){Object.assign(I,o)","if(o&&o.v===1){{const f=fresh();for(const k in f)if(k in o&&(typeof f[k]==='number'&&!Number.isFinite(o[k])||f[k]&&typeof f[k]==='object'&&(!o[k]||typeof o[k]!=='object'||Array.isArray(f[k])!==Array.isArray(o[k]))))delete o[k];for(const k of['s','max'])if(k in o)o[k]=Math.max(1,Math.floor(+o[k]||1));if('lv' in o)o.lv=Math.max(1,Math.floor(+o.lv||1))}Object.assign(I,o)")
+# 강화하는 동안 다른 창이 뜨면 결과가 사라지던 오류 (바탕에도 있는 오류)
+i=IX.index("  add(`강화하기<small>비용");j=IX.index('\n',i);IX=IX[:i]+IX[i:j].replace("$('env')","(D.querySelector('#env')||{})").replace("D.querySelector('.stg').replaceWith(u)","D.querySelector('.stg')?.replaceWith(u)")+IX[j:]
 # 도트 화면: 늘 2D로 그리고, 낮은 해상도로 그려 또렷하게 키워요
 IX=sub(IX,"if(GFX.pref==='lite')GFX.why='pref'","if(1)GFX.why='pref'")
 IX=sub(IX,"D=Math.min(devicePixelRatio||1,1.5),c=LT.c,g=LT.g","D=GFX.pref==='lite'?.4:.5,c=LT.c,g=LT.g")
