@@ -10,6 +10,8 @@ const N=window.BLN={ver:'',noti:false,vib:true,asked:0,t:0,dirty:0,wiping:0,
  async wipe(){this.wiping=1;clearTimeout(this.t);await Pref.remove({key:KEY});try{await cancel()}catch(e){}},
  async set(k,v){if(k==='noti'&&v){let r={display:'denied'};try{r=await LN.checkPermissions();if(r.display!=='granted')r=await LN.requestPermissions()}catch(e){}v=r.display==='granted';if(!v)say({ko:'휴대폰 설정에서 혈맹주 알림을 켜 주세요',en:'Turn on notifications for BLOODLORD in your phone settings',ja:'端末の設定で通知をオンにしてください',zh:'请在手机设置中开启通知'})}this[k]=!!v;if(k==='noti'){this.asked=1;if(!v)cancel()}if(k==='vib'&&v)this.buzz(1);await this.opt()},
  buzz(n){if(!this.vib||!Hap)return;try{n>1?Hap.notification({type:'SUCCESS'}):Hap.impact({style:'MEDIUM'})}catch(e){}}};
+// 나이대: 법으로 필요한 지역에서만 Apple·Google이 알려 주는 값을 켤 때마다 받아요. 저장하거나 밖으로 보내지 않고, 16세 미만이면 광고 없이 보상을 줘요
+const AR=P('AgeRange');window.BLAGE={kid:false,ready:(async()=>{let kid=false;try{const r=await Promise.race([AR.requestAgeRange({ageGates:[13,16,18],androidAgeSignalsAccess:'whenMandatory'}),new Promise((_,n)=>setTimeout(()=>n(Error('late')),6e4))]);kid=r.status==='SHARING'&&r.ageUpper!=null&&r.ageUpper<16}catch(e){}window.BLAGE.kid=kid;return{kid}})()};
 const L=()=>(window.BLG&&BLG.lang)||'ko',say=o=>alert(o[L()]||o.ko);
 // 알림: 낮 12시·저녁 8시 대공성 이틀치, 사냥 보상이 가득 찬 때(밤 9시~아침 8시 사이면 아침 8시 30분으로 미뤄요)
 const TX={ko:['왕도 대공성이 열렸어요','혈맹이 깃발 아래 모였어요. 왕좌를 되찾아요!','사냥 보상이 가득 찼어요','상자와 금화를 거두러 오세요'],en:['The Capital siege has begun','Your clan is gathered under the banner. Take the throne!','Hunting rewards are full','Come and collect your boxes and gold'],ja:['王都大攻城が始まりました','血盟が旗の下に集まりました。王座を取り戻そう！','狩りの報酬が満タンです','箱と金貨を受け取りに来てください'],zh:['王都大攻城开始了','血盟已集结在旗下。夺回王座！','狩猎奖励已满','来领取箱子和金币吧']};

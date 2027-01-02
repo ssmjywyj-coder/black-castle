@@ -1,0 +1,53 @@
+{
+  "name": "@capgo/capacitor-age-range",
+  "version": "9.0.2",
+  "description": "Cross-platform age range detection. Google Play Age Signals on Android, Apple DeclaredAgeRange on iOS.",
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "unpkg": "dist/plugin.js",
+  "files": [
+    "android/src/main/",
+    "android/build.gradle",
+    "android/consumer-rules.pro",
+    "android/proguard-rules.pro",
+    "dist/",
+    "ios/Sources",
+    "ios/Tests",
+    "Package.swift",
+    "CapgoCapacitorAgeRange.podspec"
+  ],
+  "author": "Martin Donadieu <martin@capgo.app>",
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cap-go/capacitor-age-range.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Cap-go/capacitor-age-range/issues"
+  },
+  "homepage": "https://capgo.app/docs/plugins/age-range/",
+  "keywords": [
+    "capacitor",
+    "capacitor-plugin",
+    "age-range",
+    "age-verification",
+    "age-signals",
+    "declared-age-range",
+    "coppa",
+    "capgo"
+  ],
+  "peerDependencies": {
+    "@capacitor/core": "^9.0.0"
+  },
+  "prettier": "@ionic/prettier-config",
+  "swiftlint": "@ionic/swiftlint-config",
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    },
+    "android": {
+      "src": "android"
+    }
+  }
+}
