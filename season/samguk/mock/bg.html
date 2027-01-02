@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}svg{display:block}</style><script src="parts.js"></script><script>
+const k=new URLSearchParams(location.search).get('k');let s='',pn=0;
+// 기존 그림의 한 조각(sx,sy,sw,sh)을 다른 자리에 덮기. 가장자리는 부드럽게
+function pat(sx,sy,sw,sh,x,y,w,h,f){const i='pt'+pn++,t=f?`translate(${2*x+w} 0) scale(-1 1)`:'';return `<mask id="${i}"><rect x="${x+14}" y="${y+14}" width="${w-28}" height="${h-28}" fill="#fff" filter="url(#b9)"/></mask><g mask="url(#${i})"><g transform="${t}"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${sx} ${sy} ${sw} ${sh}" preserveAspectRatio="none"><image href="/assets/bg_${k==='field'?'forest':'gate'}.webp" width="1000" height="1500"/></svg></g></g>`}
+if(k==='field'){ // 박망파 숲길: 기존 숲 그림 위에 군막, 성문, 군기를 얹음
+ s=`<image href="/assets/bg_forest.webp" width="1000" height="1500"/>
+ ${pat(330,0,170,150,90,10,270,240,1)}${pat(330,0,170,120,600,-10,340,160)}
+ <g filter="url(#paint)">${wallrun(500,262,645,285,95)}${gate(770,292,330,128,'博望')}${wallrun(915,285,1010,275,100)}
+ ${lantern(672,238,.9)}${lantern(868,238,.9)}
+ ${tent(190,415,370,330,'#6a2418','漢')}${fence(0,470,95,470,62)}
+ ${banner(395,360,190,'#1f4a2a','漢',50)}${banner(905,505,210,'#1f4a2a','漢',54)}</g>`}
+else{ // 적벽 수채: 기존 성문 그림 위에 중국식 성벽, 누각, 군기를 얹음
+ s=`<image href="/assets/bg_gate.webp" width="1000" height="1500"/><path d="M0 0H1000V300L520 335 0 560Z" fill="#150d0b"/><g>${glow(170,120,330,.5)}${glow(760,60,300,.35)}</g>
+ <g filter="url(#paint)">${wallrun(0,545,250,425,190)}${wallrun(250,425,545,335,175)}${roof(95,330,290,105)}${roof(345,232,300,100)}${hall(345,300,210,62,4)}${hall(95,395,200,60,4)}${roof(95,330,290,105)}${roof(345,232,300,100)}
+ ${gate(765,338,420,165,'赤壁')}${wallrun(965,335,1010,350,150)}${lantern(655,270,1.1)}${lantern(880,270,1.1)}${lantern(150,455,1.2)}${lantern(420,345,1.1)}</g>
+ <svg x="200" y="225" width="235" height="215" viewBox="200 225 235 215"><defs><clipPath id="cat"><path d="M232 380L262 300 300 290 372 262 385 236 420 232 418 262 322 320 372 352 428 352 430 404 345 434 318 412 285 440 200 430 205 395Z"/></clipPath></defs><image href="/assets/bg_gate.webp" width="1000" height="1500" clip-path="url(#cat)"/></svg>
+ ${pat(300,560,110,200,50,790,110,200)}${pat(560,560,110,200,830,825,110,200)}
+ <g filter="url(#paint)">${banner(570,470,255,'#16294a','魏',66)}${banner(112,1105,345,'#16294a','魏',78)}${banner(852,1135,345,'#16294a','魏',78)}${banner(930,480,200,'#16294a','魏',52)}</g>
+ <rect width="1000" height="1500" fill="#ff5a1c" opacity=".07"/>`}
+document.write(`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">${DEFS}${s}</svg>`);
+</script>

@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:transparent}</style><script>
+// 혈맹 문장 6칸(768x128): 촉 위 오 원 마 유
+const C=[['蜀','#1f5a34'],['魏','#1c3a6e'],['吳','#8a2018'],['袁','#6b4a12'],['馬','#3a4048'],['劉','#4a2360']];
+document.write('<svg xmlns="http://www.w3.org/2000/svg" width="768" height="128">'+C.map(([t,c],i)=>`<g transform="translate(${i*128} 0)"><path d="M64 6L112 24V66C112 94 92 112 64 123 36 112 16 94 16 66V24Z" fill="${c}" stroke="#e6c47a" stroke-width="7"/><path d="M64 15L104 30V66C104 88 87 104 64 113Z" fill="#000" opacity=".22"/><text x="64" y="86" text-anchor="middle" font-family="Noto Serif CJK KR" font-weight="900" font-size="62" fill="#f6dc9c">${t}</text></g>`).join('')+'</svg>')
+</script>
