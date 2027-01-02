@@ -129,13 +129,13 @@ def s49(c):
 def s50(c):
     base(c,'night',650,moon_=(150,150,52));gate(c,420,680,360,440,1);wall(c,-20,240,670,70);wall(c,600,790,670,70);sotdae(c,640,820,540);F(c,dict(boss_,robe='#8c2f24',vest='#1f4a63'),230,960,380,'hold',1,wpn='dagger',wrot=70);F(c,boy,480,970,280,'hold',-1,wpn=None,robe='#c9b88a',vest='#7a5a8a');F(c,L_2,700,930,280,'hold',-1,wpn='lamp');pine(c,60,830,440)
 def one(i):
-    rnd.seed(i);s,c=surf(W,HH);globals()[f's{i:02d}'](c);vign(c,W,HH,.5);im=paper(save(s,0).convert('RGB'),.07);im.save(f'../../assets/st/{i:02d}.webp',quality=80,method=5);return i
+    rnd.seed(i);s,c=sheet(W,HH,.25);globals()[f's{i:02d}'](c);vign(c,W,HH,.35);im=pixel(save(s,0),72,0,1,1.15,.045).convert('RGB');im.save(f'../../assets/st/{i:02d}.webp',lossless=True,method=6);return i
 if __name__=='__main__':
     ids=[int(a) for a in sys.argv[1:]] or range(1,51)
     with ProcessPoolExecutor(2) as ex:list(ex.map(one,ids))
-    t=Image.new('RGB',(1200,900))
-    for i in range(50):t.paste(Image.open(f'../../assets/st/{i+1:02d}.webp').resize((120,180),Image.LANCZOS),(i%10*120,i//10*180))
-    t.save('../../assets/st/thumbs.webp',quality=82)
+    t=Image.new('RGB',(600,450))
+    for i in range(50):t.paste(Image.open(f'../../assets/st/{i+1:02d}.webp').resize((60,90),Image.LANCZOS),(i%10*60,i//10*90))
+    t.save('../../assets/st/thumbs.webp',lossless=True)
     sh=Image.new('RGB',(200*10,300*5))
-    for i in range(50):sh.paste(Image.open(f'../../assets/st/{i+1:02d}.webp').resize((200,300),Image.LANCZOS),(i%10*200,i//10*300))
+    for i in range(50):sh.paste(Image.open(f'../../assets/st/{i+1:02d}.webp').resize((200,300),0),(i%10*200,i//10*300))
     sh.save('/tmp/st.png')

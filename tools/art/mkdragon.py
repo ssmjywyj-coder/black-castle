@@ -1,6 +1,6 @@
 # 붉은 강철이(가뭄을 부른다는 옛이야기 짐승). 바탕 게임 관절 그물 자리에 맞춰 새로 그려요
 from scenery import *
-K='#a8371f';D='#7c2416';s,c=surf(1024,1272);T=scales('#4a120c',26)
+K='#a8371f';D='#7c2416';s,c=sheet(1024,1272,.25);T=scales('#4a120c',26)
 def leg(p,rs,x,y,far=0):
     k=dk(K,.25) if far else K;ink(c,shaggy(p,rs,4),k,5,tex=T)
     for i in range(3):brush(c,[(p[1][0]-20,p[1][1]-10+i*22),(p[1][0]-52,p[1][1]-26+i*22),(p[1][0]-70,p[1][1]-50+i*22)],15,2,YEL)
@@ -26,13 +26,10 @@ ink(c,shaggy([(630,745),(540,770),(450,850),(425,930),(480,1020),(560,1040),(620
 for x,y in((560,712),(500,738),(450,780),(412,840),(392,900),(400,960),(430,1010)):brush(c,[(x+22,y+22),(x,y),(x-10,y-22)],22,2,YEL)
 flame(c,612,1046,26,('#a8371f','#e8842c','#ffe29a'))
 ink(c,shaggy([(785,690),(758,800),(738,915)],[40,38,24],3),K,5,tex=T);brush(c,[(735,790),(712,760),(706,730)],20,2,YEL);ink(c,blob([(700,930),(738,905),(782,928),(790,950),(700,952)]),K,5,tex=T);claws(c,742,946,1.45,42,n=4,L=4)
-I=save(s,0);I.save('../../assets/drgrig.webp',quality=86)
-s,c=surf(600,600);im=skia.Image.fromarray(s.makeImageSnapshot().toarray()*0) if 0 else None
+I=pixel(save(s,0),40,1);I.save('../../assets/drgrig.webp',lossless=True)
 from PIL import Image
-c2=Image.new('RGBA',(600,600));
-def part(b,p,sc=1,fl=0):
-    t=I.crop(b);t=t.transpose(0) if fl else t;t=t.resize((int(t.width*sc),int(t.height*sc)),Image.LANCZOS);c2.alpha_composite(t,p)
-part((380,670,680,1100),(0,260),.72);part((530,0,1000,610),(0,0),.66);part((0,670,390,1272),(320,30),.52);part((0,0,540,670),(70,10),.88)
-c2.save('/tmp/dragon.png');c2.save('../../assets/dragon.webp',quality=86)
-bg=Image.new('RGBA',(600,600),(28,34,33,255));bg.alpha_composite(c2);bg.convert('RGB').resize((128,128),Image.LANCZOS).save('../../assets/en/p_dragon.webp',quality=86)
-I.save('/tmp/dr.png')
+I4=I.resize((1024,1272),0);c2=Image.new('RGBA',(600,600))
+def part(b,p,sc=1):t=I4.crop(b);c2.alpha_composite(t.resize((int(t.width*sc),int(t.height*sc)),0),p)
+part((380,670,660,1100),(0,260),.72);part((530,0,1000,610),(0,0),.66);part((0,670,390,1272),(320,30),.52);part((0,0,530,670),(70,10),.88)
+c2.save('/tmp/dragon.png');c2.resize((200,200),0).save('../../assets/dragon.webp',lossless=True)
+bg=Image.new('RGBA',(600,600),(28,34,33,255));bg.alpha_composite(c2);bg.convert('RGB').resize((96,96),Image.LANCZOS).resize((128,128),0).save('../../assets/en/p_dragon.webp',lossless=True)

@@ -65,7 +65,7 @@ GL='''그믐방울|Moonless Bell|晦の鈴|晦夜铃
 그림자 폐가|Shadow Ruins|影の廃屋|影子废宅
 장터 마당|Market Yard|市の庭|集市广场
 결계전|Ward Battle|結界戦|结界战
-대문주의 길|Master's Path|大門主の道|大门主之路
+문주의 길|My Path|門主の道|门主之路
 대문주의 잔치|Master's Feast|大門主の宴|大门主盛宴
 대문주|Grand Master|大門主|大门主
 고을의 공물|Village Tribute|里の貢ぎ物|乡里贡品
@@ -179,12 +179,31 @@ GL='''그믐방울|Moonless Bell|晦の鈴|晦夜铃
 명궁|Master Bow|名弓|名弓
 장 대문|Chapter cover|章の扉|章节封面
 흰갓 스승|White-Hat Master|白笠の師匠|白笠师父
-스승의 목소리|Master's Voice|師匠の声|师父的声音'''
+스승의 목소리|Master's Voice|師匠の声|师父的声音
+이동 WASD, 공격 마우스 왼쪽 또는 J, 구르기 스페이스|Move WASD, attack left click or J, roll Space|移動 WASD、攻撃 左クリックまたはJ、回避 スペース|移动 WASD，攻击 鼠标左键或J，翻滚 空格
+하나를 고르세요|Choose one|一つ選んでください|请选择一项
+연속 최대|Best streak|最大連続|最高连击
+버틴 시간|Time held|耐えた時間|坚持时间
+구한 사람|People saved|助けた人|救出的人
+순위에 올리기|Add to ranking|ランキングに載せる|登上排行
+순위는 이 기기에만 저장돼요. 실명이나 전화번호는 적지 마세요.|The ranking is saved only on this device. Do not enter your real name or phone number.|ランキングはこの端末だけに保存されます。本名や電話番号は書かないでください。|排行只保存在本设备。请勿填写真实姓名或电话号码。
+구슬 받고 돌아가기|Take beads and return|珠を受け取って戻る|领取灵珠并返回
+문파에 할 말|Message to the order|門派へのひとこと|对门派说的话
+움직임 비교 (시험판)|Compare motion (test)|動きの比較(テスト版)|动作对比(测试版)
+새 동작|New motion|新しい動き|新动作
+이전 동작|Old motion|以前の動き|旧动作
+누르면 바뀌어요|Tap to switch|押すと切り替わります|点按切换
+천천히 보기|Slow view|ゆっくり見る|慢速观看
+고운 도트|Fine dots|細かいドット|细腻像素
+굵은 도트|Bold dots|大きいドット|粗像素
+기본|Default|標準|默认
+연속 처치!|Streak!|連続撃破！|连续击破！
+#위예요!|No.#!|#位です！|第#名！'''
 GLO={a:(b,c,d) for a,b,c,d in(l.split('|') for l in GL.split('\n'))}
-EN=[(r"Siege of the Capital",'Great Ward Battle'),(r'Grand [Ss]ieges?|Great [Ss]ieges?|Capital [Ss]ieges?','Great Ward Battle'),(r'\bSieges\b','Ward Battles'),(r'\bsieges\b','ward battles'),(r'\bSiege\b','Ward Battle'),(r'\bsiege\b','ward battle'),
+EN=[(r'\bhealth [Pp]otion','vigor tonic'),(r'\bHealth potion','Vigor tonic'),(r'\bmana [Pp]otion','spirit tonic'),(r'\bMana potion','Spirit tonic'),(r'\bGuard charm','Ward talisman'),(r'\bguard charm','ward talisman'),(r'\bluck charm','luck talisman'),(r'\bHero or better','Master or better'),(r'\b1 enhance scrolls\b','1 forge recipe'),(r"Siege of the Capital",'Great Ward Battle'),(r'Grand [Ss]ieges?|Great [Ss]ieges?|Capital [Ss]ieges?','Great Ward Battle'),(r'\bSieges\b','Ward Battles'),(r'\bsieges\b','ward battles'),(r'\bSiege\b','Ward Battle'),(r'\bsiege\b','ward battle'),
 (r'Castle Lords?\b','Grand Master'),(r'castle lords?\b','grand master'),(r"Lord's Path",'Master\'s Path'),(r"Lord's Feast","Master's Feast"),(r"Lord's Tax","Village Tribute"),(r'Vice Lord','Vice Master'),(r'(?i)bloodlord','Order Master'),
 (r'\bClan Lord\b|\bclan lord\b|\bClan leader\b|\bclan leader\b','Order Master'),(r'\bclan members?\b',lambda m:'order members' if m[0][-1]=='s' else 'order member'),(r'\bClans\b','Orders'),(r'\bclans\b','orders'),(r'\bClan\b','Order'),(r'\bclan\b','order'),
-(r'\ba castle\b','a fortress'),(r'\bCastles\b','Fortresses'),(r'\bcastles\b','fortresses'),(r'\bCastle\b','Fortress'),(r'\bcastle\b','fortress'),
+(r'\ba castle\b','a fort'),(r'\bCastles\b','Forts'),(r'\bcastles\b','forts'),(r'\bCastle\b','Fort'),(r'\bcastle\b','fort'),
 (r'\bFlagpoles?\b','Sotdae pole'),(r'\bflagpoles?\b','sotdae pole'),(r'\b[Ff]lag(s?)\b',lambda m:('Sotdae' if m[0][0]=='F' else 'sotdae')),(r'\b[Bb]anners?\b',lambda m:('Sotdae' if m[0][0]=='B' else 'sotdae')),(r'\bFlag Rally','Sotdae Rally'),
 (r'\bGems\b','Beads'),(r'\bgems\b','beads'),(r'\bGem\b','Bead'),(r'\bgem\b','bead'),(r'\bGold\b','Coins'),(r'\bgold\b','coins'),
 (r'\b[Gg]ear [Cc]hests\b',lambda m:'Gear Bundles' if m[0][0]=='G' else 'gear bundles'),(r'\b[Gg]ear [Cc]hest\b',lambda m:'Gear Bundle' if m[0][0]=='G' else 'gear bundle'),(r'\bChests\b','Bundles'),(r'\bchests\b','bundles'),(r'\bChest\b','Bundle'),(r'\bchest\b','bundle'),
@@ -196,14 +215,14 @@ EN=[(r"Siege of the Capital",'Great Ward Battle'),(r'Grand [Ss]ieges?|Great [Ss]
 (r'\bBosses\b','Great Yogoe'),(r'\bbosses\b','great yogoe'),(r'\bBoss\b','Great Yogoe'),(r'\bboss\b','great yogoe'),(r'\bMonsters?\b','Yogoe'),(r'\bmonsters?\b','yogoe'),(r'\bFoes\b','Foes'),
 (r'\bTransformations?\b','Shifts'),(r'\btransformations?\b','shift'),(r'\bTransform(ed)?\b','Shift'),(r'\btransform(ed)?\b','shift'),
 (r'\bTaxes\b|\bTax\b','Tribute'),(r'\btaxes\b|\btax\b','tribute'),(r'\bCatapults\b','Fire Carts'),(r'\bcatapults\b','fire carts'),(r'\bCatapult\b','Fire Cart'),(r'\bcatapult\b','fire cart'),
-(r"\bKing's Castle|King's Fortress",'Royal Palace'),(r"King's Gate",'Palace Gate'),(r'\bEpic\b','Master'),(r'\bepic\b','Master'),(r'\bElite\b','Ace'),(r'\bRecruits\b','Recruits'),(r'\bKnights\b','Dawn Bell'),
+(r"\bKing's Castle|King's Fort",'Royal Palace'),(r"King's Gate",'Palace Gate'),(r'\bEpic\b','Master'),(r'\bepic\b','Master'),(r'\bElite\b','Ace'),(r'\bRecruits\b','Recruits'),(r'\bKnights\b','Dawn Bell'),
 (r'\brival lords?\b','rival chief'),(r'\benemy lords?\b','enemy chief'),(r'\bLords\b','Chiefs'),(r'\blords\b','chiefs'),(r'\bMy lord\b','Master'),(r'\bmy lord\b','Master'),(r'\bLord\b','Chief'),(r'\blord\b','chief'),(r'\bCrown\b','Gold Crown'),(r'\bCapes\b','Vests'),(r'\bcapes\b','vests'),(r'\bCape\b','Vest'),(r'\bcape\b','vest'),(r'\bSpirits\b(?= )','Goblins') ]
-JA=[('血盟主','門主'),('血盟員','門派員'),('血盟','門派'),('副盟主','副門主'),('盟主','門主'),('王都大攻城','都の大結界戦'),('大攻城戦','大結界戦'),('大攻城','大結界戦'),('攻城戦','結界戦'),('攻城','結界戦'),('王都','都'),('城主','大門主'),('領主の税','里の貢ぎ物'),('領主','門主'),('君主','首長'),('税金','貢ぎ物'),('税','貢ぎ物'),('旗竿','ソッテの竿'),('旗印','ソッテ'),('旗','ソッテ'),('宝石','珠'),('金貨','銭'),('ゴールド','銭'),('装備箱','装備の包み'),('宝箱','包み'),('強化の書','強化秘伝書'),('強化書','強化秘伝書'),('幸運の護符','福の護符'),('回復薬','気力の湯薬'),('マナ薬','道力の湯薬'),('マナ','道力'),('ポーション','湯薬'),('技の書','術法書'),('スキル','術法'),('必殺技','奥義'),('技','術法'),('赤竜','赤いカンチョリ'),('赤い竜','赤いカンチョリ'),('竜頭','龙头'),('竜','カンチョリ'),('龙头','竜頭'),('ボス','大妖怪'),('魔物','妖怪'),('変身','変化'),('守護精霊','守護トケビ'),('精霊','トケビ'),('投石機','火矢車'),('マント','快子'),('英雄','名人'),('精鋭','筆頭'),('王座','玉座'),('王冠','金冠'),('騎士','武士'),('新入り','末っ子'),('新兵','末っ子'),('箱','包み'),('エンディング','結びの物語'),('チャプター','章')]
-ZH=[('血盟主','门主'),('血盟成员','门派成员'),('血盟','门派'),('副盟主','副门主'),('盟主','门主'),('王都大攻城','都城大结界战'),('大攻城战','大结界战'),('大攻城','大结界战'),('攻城战','结界战'),('攻城','结界战'),('王都','都城'),('城主','大门主'),('领主税金','乡里贡品'),('头目','大妖怪'),('首领','大妖怪'),('君主','首领'),('领主','首领'),('税金','贡品'),('税收','贡品'),('税','贡品'),('旗手','执竿人'),('旗杆','竿柱'),('旗帜','立竿'),('夺旗','夺竿'),('旗子','立竿'),('战旗','立竿'),('旗','立竿'),('宝石','灵珠'),('金币','铜钱'),('装备箱','装备包袱'),('宝箱','包袱'),('箱子','包袱'),('强化卷轴','强化秘方'),('卷轴','秘方'),('幸运符','福运符'),('回复药水','元气汤药'),('恢复药水','元气汤药'),('魔力药水','道力汤药'),('药水','汤药'),('魔力','道力'),('法力','道力'),('技能书','术法书'),('技能','术法'),('红龙','红色强铁'),('巨龙','强铁'),('龙','强铁'),('魔物','妖怪'),('怪物','妖怪'),('变身','幻化'),('守护精灵','守护独脚鬼'),('精灵','独脚鬼'),('投石机','火箭车'),('披风','快子'),('史诗','名人'),('精英','精锐'),('王座','玉座'),('王冠','金冠'),('骑士','武士'),('新兵','小师弟'),('箱','包袱'),('结局','终章')]
+JA=[('城主の道','門主の道'),('血盟主','門主'),('血盟員','門派員'),('血盟','門派'),('副盟主','副門主'),('盟主','門主'),('王都大攻城','都の大結界戦'),('大攻城戦','大結界戦'),('大攻城','大結界戦'),('攻城戦','結界戦'),('攻城','結界戦'),('王都','都'),('城主','大門主'),('領主の税','里の貢ぎ物'),('領主','門主'),('君主','首長'),('税金','貢ぎ物'),('税','貢ぎ物'),('旗竿','ソッテの竿'),('旗印','ソッテ'),('旗','ソッテ'),('宝石','珠'),('金貨','銭'),('ゴールド','銭'),('装備箱','装備の包み'),('宝箱','包み'),('強化の書','強化秘伝書'),('強化書','強化秘伝書'),('幸運の護符','福の護符'),('回復薬','気力の湯薬'),('マナ薬','道力の湯薬'),('マナ','道力'),('ポーション','湯薬'),('技の書','術法書'),('スキル','術法'),('必殺技','奥義'),('技','術法'),('赤竜','赤いカンチョリ'),('赤い竜','赤いカンチョリ'),('竜頭','龙头'),('竜','カンチョリ'),('龙头','竜頭'),('ボス','大妖怪'),('魔物','妖怪'),('変身','変化'),('守護精霊','守護トケビ'),('精霊','トケビ'),('投石機','火矢車'),('マント','快子'),('英雄','名人'),('精鋭','筆頭'),('王座','玉座'),('王冠','金冠'),('騎士','武士'),('新入り','末っ子'),('新兵','末っ子'),('箱','包み'),('エンディング','結びの物語'),('チャプター','章')]
+ZH=[('城主之路','门主之路'),('血盟主','门主'),('血盟成员','门派成员'),('血盟','门派'),('副盟主','副门主'),('盟主','门主'),('王都大攻城','都城大结界战'),('大攻城战','大结界战'),('大攻城','大结界战'),('攻城战','结界战'),('攻城','结界战'),('王都','都城'),('城主','大门主'),('领主税金','乡里贡品'),('头目','大妖怪'),('首领','大妖怪'),('君主','首领'),('领主','首领'),('税金','贡品'),('税收','贡品'),('税','贡品'),('旗手','执竿人'),('旗杆','竿柱'),('旗帜','立竿'),('夺旗','夺竿'),('旗子','立竿'),('战旗','立竿'),('旗','立竿'),('宝石','灵珠'),('金币','铜钱'),('装备箱','装备包袱'),('宝箱','包袱'),('箱子','包袱'),('强化卷轴','强化秘方'),('卷轴','秘方'),('幸运符','福运符'),('回复药水','元气汤药'),('恢复药水','元气汤药'),('魔力药水','道力汤药'),('药水','汤药'),('魔力','道力'),('法力','道力'),('技能书','术法书'),('技能','术法'),('红龙','红色强铁'),('巨龙','强铁'),('龙','强铁'),('魔物','妖怪'),('怪物','妖怪'),('变身','幻化'),('守护精灵','守护独脚鬼'),('精灵','独脚鬼'),('投石机','火箭车'),('披风','快子'),('史诗','名人'),('精英','精锐'),('王座','玉座'),('王冠','金冠'),('骑士','武士'),('新兵','小师弟'),('箱','包袱'),('结局','终章')]
 def tr(l,s):
     if l=='en':
         for a,b in EN:s=re.sub(a,b,s)
-        s=re.sub(r'\b([Aa]) (order|ace|art)\b',lambda m:m[1]+'n '+m[2],s);s=re.sub(r'\b([Aa])n (fortress|sotdae|talisman|shift|spirit)\b',lambda m:m[1]+' '+m[2],s);return s
+        s=re.sub(r'\b([Aa]) (order|ace|art)\b',lambda m:m[1]+'n '+m[2],s);s=re.sub(r'\b([Aa])n (fort|sotdae|talisman|shift|spirit)\b',lambda m:m[1]+' '+m[2],s);return s
     L={'ja':JA,'zh':ZH}[l];t={}
     for i,(a,b) in enumerate(sorted(L,key=lambda q:-len(q[0])) if l=='ja' else L):
         if a in s:s=s.replace(a,chr(0xe100+i));t[chr(0xe100+i)]=b

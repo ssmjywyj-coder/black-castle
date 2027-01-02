@@ -244,16 +244,16 @@ def bone(c,k,J,i,sp,f):
         hx,hy=p[-1];HD[sp['head']](*hd(c,hx,hy,rr*g('hs',1.0),f,g('hrot',0)),rr*g('hs',1.0),g('headc',kc),sp);c.restore()
     elif t=='h':
         (x0,y0),(x1,y1)=p[0],p[-1]
-        if h:hx,hy=(x0+x1)/2,(y0+y1)/2+2;R_=g('hs',1)*max(40,min(62,math.hypot(x1-x0,y1-y0)*.72))
+        if h:hx,hy=(x0+x1)/2,(y0+y1)/2+2;R_=g('hs',1)*1.32*max(44,min(62,math.hypot(x1-x0,y1-y0)*.72))
         else:
             hx,hy=x0+(x1-x0)*.62,y0+(y1-y0)*.62;R_=r*g('hs',.8)
             if g('neck'):ink(c,limb(p[:-1]+[(hx,hy)] if len(p)>2 else p,[r*1.1,r*.85,r*.7]),kc,L,tex=tx or fur(dk(kc,.5),40,16))
         hd(c,hx,hy,R_,f if not h else f,g('hrot',0));HD[sp['head']](c,R_,g('headc',kc),sp);c.restore()
 def join(c,x,y,r,k,tex=None):
     """다리와 몸이 만나는 곳의 먹선을 지워 자연스럽게 이어요"""
-    c.drawCircle(x,y,r*.98,P(k,1,0,r*.16));c.drawCircle(x,y,r*.8,P(k))
-    if tex:
-        c.save();c.clipPath(circ(x,y,r*.95),skia.ClipOp.kIntersect,True);tex(c,circ(x,y,r).getBounds());c.restore()
+    c.drawCircle(x,y,r*.86,P(k))
+    if 0:
+        c.save();c.clipPath(circ(x,y,r*.8),skia.ClipOp.kIntersect,True);tex(c,circ(x,y,r).getBounds());c.restore()
 def hd(c,x,y,r,f,rot):
     c.save();c.translate(x,y);c.scale(f,1);c.rotate(rot);return(c,)
 def water(c,cx,cy,w,col='#3f7f8c',n=9):

@@ -8,7 +8,7 @@ def paving(c,y0,y1,col,cols,sz=1,gap=INK,seed=2,a=.55):
     """바닥 박석: 멀수록 작게"""
     r=random.Random(seed);p=P(col);p.setShader(skia.GradientShader.MakeLinear([(0,y0),(0,y1)],[H(dk(col,.12)),H(dk(col,.3))]));c.drawRect(skia.Rect.MakeLTRB(-5,y0,605,y1),p);y=y0;j=0
     while y<y1:
-        t=(y-y0)/(y1-y0);w=(20+22*t)*sz;h=(8+11*t)*sz;x=-r.uniform(0,w)
+        t=(y-y0)/(y1-y0);w=(26+14*t)*sz;h=(14+8*t)*sz;x=-r.uniform(0,w)
         while x<605:
             W_=w*r.uniform(.8,1.35);q=blob([(x+2,y+h*.5),(x+W_*.2,y+1),(x+W_*.78,y+1),(x+W_-2,y+h*.5),(x+W_*.8,y+h-1),(x+W_*.2,y+h-1)],5);k=r.choice(cols);c.drawPath(q,P(mix(k,col,r.uniform(.1,.6))));c.drawPath(q,P(gap,a,1.1));
             if r.random()<.3:brush(c,[(x+W_*.25,y+h*.4),(x+W_*.5,y+h*.3),(x+W_*.72,y+h*.42)],1.6,.5,'#fff0cf',.22)
@@ -78,10 +78,10 @@ def b_ruins(c):
     sky(c,600,1100,'violet');themoon(c,120,64,26);mount(c,600,120,90,'#33304a',5,4);paving(c,160,905,'#4b4650',['#5a545c','#3f3b46','#665f66','#4b4650'],1.1)
     hanok(c,130,250,250,190,lit=0,broken=1);hanok(c,400,215,250,170,lit=0,broken=1);wall(c,540,610,230,50);wall(c,-10,20,300,50);[rocks(c,x,y,.7,3,'#6a6470') for x,y in((40,420),(570,330),(30,640),(560,620),(150,770))];[reeds(c,x,y,.6,10,'#6a6a4a') for x,y in((60,350),(530,260),(590,430),(20,540),(80,720),(575,560))];maple(c,590,420,230,('#5a3a54','#7a3f4a','#43304a'));jars(c,80,330,1,3);ink(c,poly([(520,330),(560,316),(574,346),(534,360)]),'#39424a',2.4,tex=stripes(INK,4,2));[flame(c,x,y,7) for x,y in((60,300),(330,225),(540,470),(70,590))];c.save();c.translate(260,236);c.rotate(-14);line(c,[(0,0),(0,-90)],6,'#5a3826');c.restore();mist(c,600,260,4,'#b9b0cc',.2);[froof(c,p,0,'#3a3644') for p in FG['ruins']]
 def b(n):
-    HH={'town':1066}.get(n,900);W_=900 if n=='night' else 1000;k=W_/600;rnd.seed(len(n));s,c=surf(W_,round(HH*k));c.scale(k,k);globals()['b_'+n](c);
-    p=skia.Paint();p.setShader(skia.GradientShader.MakeRadial((300,HH*.5),HH*.62,[H('#000000',0),H('#000000',.06),H('#070608',.62)],[0,.5,1]));c.drawRect(skia.Rect.MakeWH(600,HH),p)
-    im=paper(save(s,0).convert('RGB'),.09);im=Image.blend(im,Image.new('RGB',im.size,(10,12,14)),{'pass':.3,'night':.1}.get(n,.2));im.save(f'../../assets/bg_{n}.webp',quality=82,method=5);return im
+    HH={'town':1066}.get(n,900);rnd.seed(len(n));s,c=sheet(600,HH,.5);globals()['b_'+n](c)
+    p=skia.Paint();p.setShader(skia.GradientShader.MakeRadial((300,HH*.5),HH*.62,[H('#000000',0),H('#000000',.04),H('#070608',.45)],[0,.55,1]));c.drawRect(skia.Rect.MakeWH(600,HH),p)
+    im=pixel(save(s,0),80,0,1,1.15,.03).convert('RGB');im.save(f'../../assets/bg_{n}.webp',lossless=True,method=6);return im
 if __name__=='__main__':
     L=sys.argv[1:] or ['town','gate','forest','pass','swamp','ruins','night'];sh=Image.new('RGB',(330*len(L),560))
-    for i,n in enumerate(L):t=b(n);t.thumbnail((326,560));sh.paste(t,(i*330,0))
+    for i,n in enumerate(L):t=b(n);sh.paste(t,(i*330,0))
     sh.save('/tmp/bg.png')

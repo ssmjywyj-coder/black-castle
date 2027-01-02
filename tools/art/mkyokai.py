@@ -1,15 +1,17 @@
 import sys,os,json,numpy as np
 from PIL import Image
 from yokai_list import *
-OUT='../../assets/en/';SS=2;M=60
-def layers(k):
+OUT='../../assets/en/';M=90
+RS=lambda k:.26 if k[0]=='b' and k!='bolt' else .2 if k[0]=='e' and k!='edelbar' else .25 if k in LORDS_ else .165
+def drawk(k,canvas_for):
+    """canvas_for(층) → 그릴 캔버스(600×600 좌표)"""
     J=POS['dragan_old' if k=='dragan' else k];sp=Y[k];f=J['f'];rnd.seed(hash(k)%999 if 0 else sum(map(ord,k)));order=[];res={}
     for p in J['p']:
         if p[0] not in order:order.append(p[0])
-    R=J['r']*SS;n=int((600+2*M)*R);rank={'g':0,'t':1,'c':2,'r':3,'l':4,'b':5,'n':6,'s':6,'o':7,'w':8,'W':8.5,'h':9,'a':9.5}
+    J=dict(J,r=RS(k));rank={'g':0,'t':1,'c':2,'r':3,'l':4,'b':5,'n':6,'s':6,'o':7,'w':8,'W':8.5,'h':9,'a':9.5}
     H=sp['hum']
     for L in order:
-        s=skia.Surface(n,n);c=s.getCanvas();c.scale(R,R);c.translate(M,M);ids=[i for i in range(len(J['c'])) if J['l'][i]==L]
+        c=canvas_for(L);ids=[i for i in range(len(J['c'])) if J['l'][i]==L]
         if L==0 and sp.get('pre0'):sp['pre0'](c)
         rk=lambda i:(8.6 if J['c'][i][0]=='h' and H and any(J['c'][z][0]=='W' for z in range(len(J['c']))) and 0 else rank[J['c'][i][0]])
         for i in sorted(ids,key=rk):
@@ -45,8 +47,12 @@ def layers(k):
             bone(c,k,J,i,q,f)
         if L==order[-1] and 0:pass
         if L==0 and sp.get('post'):sp['post'](c)
-        a=s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType);res[L]=Image.fromarray(a,'RGBA').resize((n//SS,n//SS),Image.LANCZOS)
-    return J,order,res
+    return J,order
+def layers(k):
+    S_={};J0=POS['dragan_old' if k=='dragan' else k];r=RS(k);n=int(round(600+2*M)*r)*SS
+    def cf(L):
+        s=skia.Surface(n,n);c=s.getCanvas();c.scale(r*SS,r*SS);c.translate(M,M);S_[L]=s;return c
+    J,order=drawk(k,cf);return J,order,{L:pixel(save(S_[L],0),30,1) for L in order}
 def cells(al,b,r,st,o):
     nx=min(32,math.ceil((b[2]-b[0])/st));ny=math.ceil((b[3]-b[1])/st);out=[]
     for j in range(ny):
@@ -65,7 +71,7 @@ def build(k,test=None):
         im=res[L];a=np.array(im)[...,3];ys,xs=np.where(a>6)
         if not len(xs):print('빈 층',k,L);continue
         x0,x1,y0,y1=max(0,xs.min()-1),xs.max()+2,max(0,ys.min()-1),ys.max()+2;items.append((L,im.crop((x0,y0,x1,y1)),[x0/r-M,y0/r-M,x1/r-M,y1/r-M]))
-    W=J['w'];x=y=2;h=0;pl={}
+    W=max(260,max(t[1].width for t in items)+6);x=y=2;h=0;pl={}
     for it in sorted(items,key=lambda t:-t[1].height):
         w,hh=it[1].size
         if x+w+2>W:x=2;y+=h+4;h=0
@@ -73,17 +79,17 @@ def build(k,test=None):
     Hh=(y+h+2+3)//4*4;at=Image.new('RGBA',(W,Hh));P_=[]
     for L,im,b in items:
         o=pl[L];at.paste(im,o);al=np.array(im)[...,3];P_.append([L,[round(v,1) for v in b],list(o),cells(al,b,r,J['st'][0],o),cells(al,b,r,J['st'][1],o)])
-    at.save(OUT+k+'.webp',quality=84,method=5);N={**{a:b for a,b in J.items() if a!='two'},'h':Hh,'p':P_};comp=Image.new('RGBA',res[order[0]].size)
+    at.save(OUT+k+'.webp',lossless=True,method=6);N={**{a:b for a,b in J.items() if a!='two'},'r':r,'w':W,'h':Hh,'p':P_};comp=Image.new('RGBA',res[order[0]].size)
     for L in order:comp.alpha_composite(res[L])
     return N,comp
 if __name__=='__main__':
     ks=sys.argv[1:] or list(Y);E=json.load(open('../../assets/en.json'));E.pop('dragan_old',None);cs=[]
     for k in ks:
-        N,comp=build(k);E[k]=N;cs.append((k,comp))
+        N,comp=build(k);J_=N;E[k]=N;cs.append((k,comp))
         comp.save(f'/tmp/comp_{k}.png')
         if k in('b0','b1','b2','b3','b4','b5','b6','b7','b8'):
-            bg=Image.new('RGBA',comp.size,(28,34,33,255));bg.alpha_composite(comp);m=int(M*.95);bg.crop((m,m,comp.width-m,comp.height-m)).convert('RGB').resize((128,128),Image.LANCZOS).save(OUT+f'p_{k}.webp',quality=86)
+            bg=Image.new('RGBA',comp.size,(28,34,33,255));bg.alpha_composite(comp);m=int(M*J_['r']);bg.crop((m,m,comp.width-m,comp.height-m)).convert('RGB').resize((128,128),0).save(OUT+f'p_{k}.webp',lossless=True)
     json.dump(E,open('../../assets/en.json','w'),separators=(',',':'),ensure_ascii=False)
-    S=250;sh=Image.new('RGB',(S*8,S*((len(cs)+7)//8)),(178,168,140))
-    for i,(k,c) in enumerate(cs):t=c.resize((S,S),Image.LANCZOS);sh.paste(t,(i%8*S,i//8*S),t)
+    S=260;sh=Image.new('RGB',(S*8,S*((len(cs)+7)//8)),(178,168,140))
+    for i,(k,c) in enumerate(cs):z=max(1,S//c.width);t=c.resize((c.width*z,c.height*z),0);sh.paste(t,(i%8*S,i//8*S),t)
     sh.save('/tmp/yk.png')

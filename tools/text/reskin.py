@@ -94,8 +94,8 @@ IX=recolor(IX);ST=recolor(ST)
 EXTRA=open('skin.css',encoding='utf8').read()
 # ---- 코드 안의 이름·저장 이름·그림 파일
 def code(s):
-    s=s.replace('castle_','geumeum_').replace('MedKR','GeumKR').replace('assets/serif.woff2','assets/batang.woff2').replace('assets/logo_red.webp','assets/logo.webp').replace('#16294a','#1f4a63').replace("?v='+'b89474'","?v='+'g1'").replace('.png?v=4','.png?v=g1')
-    s=re.sub(r':root\{--ph:url\(data:[^)]*\)\}',':root{--ph:none}',s);return s
+    s=s.replace('castle_','geumeum_').replace('MedKR','GeumKR').replace('assets/logo_red.webp','assets/logo.webp').replace('#16294a','#1f4a63').replace("?v='+'b89474'","?v='+'g1'").replace('.png?v=4','.png?v=g1')
+    s=re.sub(r'@font-face\{font-family:GeumKR;[^}]*\}','@font-face{font-family:GeumKR;src:url(assets/dot.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:GeumKR;src:url(assets/dotb.woff2) format("woff2");font-weight:600 900;font-display:swap}@font-face{font-family:GeumJA;src:url(assets/dot.woff2) format("woff2");font-weight:400 900;font-display:swap}',s);s=s.replace('html:lang(ja) input{font-family:','html:lang(ja) input{font-family:GeumJA,');s=re.sub(r':root\{--ph:url\(data:[^)]*\)\}',':root{--ph:none}',s);return s
 IX=code(IX);ST=code(ST)
 def sub(s,a,b,n=1):
     assert s.count(a)>=1,('못 찾음',a[:80]);return s.replace(a,b) if n==0 else s.replace(a,b,n)
@@ -115,12 +115,19 @@ IX=IX[:i]+ln[k+1:]+IX[j:]
 GATE='<path d="M2 12c4-1 7-3 8-7h12c1 4 4 6 8 7l-1 3H3zM6 16h20v3H6zM6 20h6v10H6zM20 20h6v10h-6zM13 20h6v10h-6z"/>'
 SOT='<path d="M15 13h2v17h-2zM6 11h20v2H6zM5 7c4-2 9-2 13-1l3-4c2-1 5 0 6 2l-4 1-2 4c-5 1-12 1-16-2zM18 15h8v9l-4-2-4 2z"/>'
 GAT='<path d="M11 4h10l1.500 10c5 .6 8.500 1.700 8.500 3.200 0 2-6.700 3.600-15 3.600S1 19.200 1 17.200c0-1.500 3.500-2.600 8.500-3.200zM10 22l1 5 5 3 5-3 1-5c-4 .6-8 .6-12 0z" fill-rule="evenodd"/>'
-BELL='<path d="M19 3a13 13 0 1 0 10 20A11.500 11.500 0 0 1 19 3zM17 13a4 4 0 0 1 8 0v5l2 3H15l2-3zM20 22h2v2h-2z"/>'
+BELL='<path d="M15.5 3.5A13 13 0 1 0 26.9 20.5A10.600 10.600 0 1 1 15.5 3.5z"/><path d="M16 12a4 4 0 0 1 8 0v4l2 3H14l2-3zM19 20h2v2.500h-2zM19 5.500h2v3h-2z"/>'
 CAS='<path d="M3 5h4v3h3V5h4v3h4V5h4v3h3V5h4v9l-2 2v13h-8v-7a3 3 0 0 0-6 0v7H5V16l-2-2z"/>'
 IX=sub(IX,CAS,GATE,0);IX=sub(IX,'<path d="M4 6h5v3h4V6h6v3h4V6h5v9l-3 2v11h-6v-6a3 3 0 0 0-6 0v6H7V17l-3-2z"/>',BELL)
 IX=re.sub(r"(const NI=\{캐릭터:)'[^']*'",lambda m:m[1]+"'"+GAT+"'",IX,count=1);IX=re.sub(r"(문파:)'<path d=\"M5 3h22v13c0 7[^']*'",lambda m:m[1]+"'"+SOT+"'",IX,count=1)
 IX=sub(IX,'<path d="M13 3h6v8h8v6h-8v12h-6V17H5v-6h8z"/>','<path d="M6 12h20c0 8-4 13-10 13S6 20 6 12zM10 27h12v2H10zM11 2c2 3-2 4 0 8h2c-2-4 2-5 0-8zM18 2c2 3-2 4 0 8h2c-2-4 2-5 0-8z"/>')
 IX=sub(IX,'<path d="M5 3h22v13','<path d="M5 3h22v13') if '<path d="M5 3h22v13' in IX else IX
+# 작은 그림: 성탑 → 누각, 보석 → 여우구슬, 금화 → 엽전, 궤짝 → 보따리, 물약 → 탕약
+IX=sub(IX,'<path d="M3 23V10H1V5h3v2h2V5h3v2h2V5h3v2h2V5h3v5h-2v13z" fill="#7a746a" stroke="#0b0c0e"/><path d="M8 23v-6a2 2 0 0 1 4 0v6z" fill="#0c0806"/>','<path d="M2 23v-8h16v8z" fill="#8a8272" stroke="#0b0c0e"/><path d="M8 23v-4a2 2 0 0 1 4 0v4z" fill="#f2c069"/><path d="M5 15v-4h10v4z" fill="#a8371f"/><path d="M0 11.500c2.500-.5 4-2 5-4.500h10c1 2.500 2.500 4 5 4.500l-1 1H1z" fill="#39424a" stroke="#0b0c0e" stroke-width=".7"/>')
+BEAD='<circle cx="12" cy="12" r="10" fill="#1d6a5c"/><circle cx="12" cy="12" r="8.800" fill="#46b8a4"/><circle cx="8.800" cy="8.500" r="2.600" fill="#eafff6"/>'
+IX=sub(IX,'<path d="M6 3h12l5 7-11 12L1 10z" fill="#5fd8f5"/><path d="M6 3l6 7 6-7M1 10h22M12 10v12" fill="none" stroke="#d9f8ff" stroke-width="1.4"/>',BEAD);IX=sub(IX,'<path d="M6 3h12l5 7-11 12L1 10z" fill="#5fd8f5"/>',BEAD,0)
+IX=re.sub(r'<path d="M8 14\.5V9l2 1\.8L12 7l2 3\.8L16 9v5\.5z" fill="[^"]*"/>','<path d="M9 8.500h6v6H9z" fill="#3a2410"/>',IX)
+IX=sub(IX,'<path d="M4 13c0-5 3-7 7-7h10c4 0 7 2 7 7v13H4z" fill="#6b3f1c"/><path d="M4 14h24v3H4zM14 13h4v7h-4z" fill="#d9a441"/>','<path d="M4 20c0-6 5-9 12-9s12 3 12 9c0 5-3 9-6 9H10c-3 0-6-4-6-9z" fill="#a8371f"/><path d="M16 12C11 2 6 5 7 9c1 2 5 3 9 3zM16 12c5-10 10-7 9-3-1 2-5 3-9 3z" fill="#d39a35"/>')
+IX=sub(IX,'<path d="M13 3h6v7l6 9c3 6-1 10-5 10h-8c-4 0-8-4-5-10l6-9z" fill="#cfd6de" opacity=".35"/><path d="M9 18h14l2 3c1 4-1 7-5 7h-8c-4 0-6-3-5-7z"','<path d="M4 13h24c0 9-4 15-12 15S4 22 4 13z" fill="#dfe6da"/><path d="M6 13h20c-2 4-18 4-20 0z"')
 # 얼굴·옷: 서양 판금 대신 도포와 두정갑
 IX=re.sub(r"(m\d+:\{p:\[)([^\]]*)(\])",lambda m:m[1]+m[2].replace("'kite'","'shieldS'")+m[3],IX)
 IX=IX.replace("k2:['helmPot','skirtS','belt','spear','kite']","k2:['helmPot','skirtS','belt','spear','shieldS']").replace("'belt','sword','kite']","'belt','sword','shieldS']")
@@ -161,6 +168,21 @@ IX=re.sub(r'<!-- 출처\(복사해서 고침.*?-->','''<!-- 출처
   · 인물 몸: MakeHuman 기본 인체 (CC0 1.0). 갓·전립·투구·옷·동작은 직접 만듦
   · 글꼴: 고운바탕, 연성체(로고) (SIL OFL 1.1), 쓰는 글자만 추림
   · 그림·무늬·요괴: 직접 만듦 (tools/art) -->''',IX,flags=re.S)
-if 'self.Capacitor' in IX:pass
+# 망가진 저장이 있어도 켜지게: 숫자 자리에 숫자가 아니거나 비어 있는 칸은 새 값으로 (바탕에도 있는 오류)
+IX=sub(IX,"if(o&&o.v===1){Object.assign(I,o)","if(o&&o.v===1){{const f=fresh();for(const k in f)if(k in o&&(typeof f[k]==='number'&&!Number.isFinite(o[k])||f[k]&&typeof f[k]==='object'&&(!o[k]||typeof o[k]!=='object'||Array.isArray(f[k])!==Array.isArray(o[k]))))delete o[k];for(const k of['s','max'])if(k in o)o[k]=Math.max(1,Math.floor(+o[k]||1));if('lv' in o)o.lv=Math.max(1,Math.floor(+o.lv||1))}Object.assign(I,o)")
+# 도트 화면: 늘 2D로 그리고, 낮은 해상도로 그려 또렷하게 키워요
+IX=sub(IX,"if(GFX.pref==='lite')GFX.why='pref'","if(1)GFX.why='pref'")
+IX=sub(IX,"D=Math.min(devicePixelRatio||1,1.5),c=LT.c,g=LT.g","D=GFX.pref==='lite'?.4:.5,c=LT.c,g=LT.g")
+IX=sub(IX,"LT.f++;camera.updateMatrixWorld();","g.imageSmoothingEnabled=false;LT.f++;camera.updateMatrixWorld();")
+IX=sub(IX,"position:fixed;left:0;top:0;pointer-events:none';cv.after(c)","position:fixed;left:0;top:0;pointer-events:none;image-rendering:pixelated';cv.after(c)")
+IX=sub(IX,"o.L==='hi'||a.sc>=1.4?t.im:t.sm","t.im")
+IX=sub(IX,"const kd=e=>e.kind==='ally'?(e.cls==='k'?'k':e.cls):e.hu?'foe'","const kd=e=>e.kind==='ally'?(e.mid?'a'+e.mid:e.cls):e.hu?(e.of?'foeo':e.cls==='a'?'foea':e.cls==='m'?'foem':'foek')")
+IX=sub(IX,"if(h<4||X<-h||X>W+h)continue;g.globalAlpha=a.al;","if(h<4||X<-h||X>W+h)continue;{const c0=i?i.naturalWidth/9:80,z=h/c0;a.h=z>.72&&z<1.38?c0:Math.round(h)}g.globalAlpha=a.al;")
+IX=sub(IX,"else g.drawImage(i,a.f*cs,a.d*cs,cs,cs,X-h/2,Y-h*LT.ay,h,h)","else g.drawImage(i,a.f*cs,a.d*cs,cs,cs,Math.round(X-a.h/2),Math.round(Y-a.h*LT.ay),a.h,a.h)")
+IX=sub(IX,"['','선명하게','자동 조절']","['','고운 도트','기본']");IX=sub(IX,"['lite','간단 그림','오래된 폰']","['lite','굵은 도트','오래된 폰']")
+# 결계전 깃대 → 솟대(나무새)
+IX=sub(IX,'k.position.y=5.65;',"k.position.y=5.78;k.scale.set(2.3,.95,.95);k.material.color.set(0x7a5230);k.material.metalness=0;k.material.roughness=.9;{const q=(G,x,y,sx,sy,sz)=>{const m=new THREE.Mesh(G,k.material);m.position.set(x,y,0);m.scale.set(sx,sy,sz);k.add(m)};const S0=new THREE.SphereGeometry(.1,9,7);q(S0,.13,.17,.42,1.5,.9);q(S0,.17,.31,.62,.95,1);q(new THREE.ConeGeometry(.045,.16,6).rotateZ(-Math.PI/2),.27,.3,.6,1,1);q(new THREE.ConeGeometry(.09,.3,6).rotateZ(Math.PI/2),-.22,.03,.7,.6,1);q(new THREE.BoxGeometry(.5,.05,.05),0,-.19,1,1,1)}")
+# 바탕에서도 나던 그림 못 찾음 오류(강철이는 따로 그려요)
+IX=sub(IX,"a.sz=5;a.itr=a.it0=2;enTex(a.en);","a.sz=5;a.itr=a.it0=2;a.en!=='dragon'&&enTex(a.en);")
 open(OUT+'index.html','w',encoding='utf8').write(IX);open(OUT+'story.html','w',encoding='utf8').write(ST)
 print(len(IX),len(ST),{l:len(TR[l]) for l in LN})

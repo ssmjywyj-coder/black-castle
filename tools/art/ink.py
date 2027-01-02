@@ -58,45 +58,83 @@ def U(*ps):
     return b.resolve()
 def circ(x,y,r,ry=None):
     q=skia.Path();q.addOval(skia.Rect.MakeLTRB(x-r,y-(ry or r),x+r,y+(ry or r)));return q
-def ink(c,path,col,lw=3,sh=.45,hi=.28,tex=None,ln=INK,g=None):
-    """바탕색 → 위쪽 밝게, 아래쪽 바림 → 무늬 → 먹선"""
-    b=path.getBounds();w=max(4,min(b.width(),b.height()))
+# ---- 픽셀 아트: 목표 점 하나를 SS배로 그린 뒤 줄여요
+SS=6
+def upx(c):
+    M=c.getTotalMatrix();k=math.sqrt(abs(M.getScaleX()*M.getScaleY()-M.getSkewX()*M.getSkewY())) or 1;return SS/k
+def ink(c,path,col,lw=3,sh=.45,hi=.28,tex=None,ln=None,g=None):
+    """평평한 세 단계 색 + 한 점 테두리"""
+    b=path.getBounds();w=max(.01,min(b.width(),b.height()));u=upx(c)
+    if w<u*.35:return
     c.save();c.clipPath(path,skia.ClipOp.kIntersect,True)
-    p=P(col);cs=[H(lt(col,hi)),H(col),H(dk(col,sh*.7))] if g is None else [H(x) for x in g]
-    p.setShader(skia.GradientShader.MakeLinear([(b.left(),b.top()),(b.left()+b.width()*.25,b.bottom())],cs));c.drawRect(b.makeOutset(3,3),p)
-    if sh:
-        c.save();c.translate(-w*.05,-w*.06);c.drawPath(path,P(dk(col,.75),sh,w*.24,w*.09+.5));c.restore()
-    if hi:
-        c.save();c.translate(w*.05,w*.06);c.drawPath(path,P('#fff3d6',hi*.5,w*.07,w*.05+.5));c.restore()
-    if tex:tex(c,b)
+    if w>u*3.2 and(sh or hi):
+        d=max(u*1.0,min(w*.16,u*5));c.drawRect(b,P(mix(dk(col,.42),'#2a1440',.18)))
+        c.save();c.translate(-d*.9,-d);c.drawPath(path,P(col));c.restore()
+        if w>u*6:
+            c.save();c.clipPath(path,skia.ClipOp.kIntersect,True);c.translate(-d*.9,-d);c.clipPath(path,skia.ClipOp.kIntersect,True);c.translate(d*1.9,d*2.0);c.clipPath(path,skia.ClipOp.kDifference,True);c.drawRect(b.makeOutset(d*4,d*4),P(lt(col,.30)));c.restore()
+    else:c.drawRect(b,P(col))
+    if tex and w>u*11:tex(c,b)
     c.restore()
-    if lw:
-        c.drawPath(path,P(ln,1,lw));c.save();c.translate(lw*.22,lw*.3);c.drawPath(path,P(ln,.55,lw*.75));c.restore()
-def line(c,pts,lw=2,col=INK,a=1,n=8):c.drawPath(curve(pts,n),P(col,a,lw))
+    if lw and w>u*1.6:c.drawPath(path,P(ln or mix(col,'#140a14',.84),1,u*.95))
+_NS={}
+def grain(fx,fy,seed=3):
+    k=(fx,fy,seed)
+    if k not in _NS:
+        sh=skia.PerlinNoiseShader.MakeFractalNoise(fx,fy,4,seed)
+        # 색 잡티를 회색 결로
+        m=[.6,.6,.6,0,-.40]*3+[0,0,0,0,1];_NS[k]=sh.makeWithColorFilter(skia.ColorFilters.Matrix(m))
+    return _NS[k]
+def lit(c,path,w,kd=1,spec=0,soft=1):
+    """빛: 늘 화면 왼쪽 위에서. 도형을 둥근 덩어리처럼 비춰요"""
+    M=c.getTotalMatrix();k=math.sqrt(abs(M.getScaleX()*M.getScaleY()-M.getSkewX()*M.getSkewY())) or 1;q=skia.Path(path);q.transform(M);w=w*k
+    if w<5:return
+    c.save();c.resetMatrix();bd=q.getBounds().makeOutset(w*.5+4,w*.5+4)
+    for sg,ss,al in((max(1.2,w*.17*soft),w*.42,.62),(max(.8,w*.05),w*.12,.42)):
+        f=skia.ImageFilters.DistantLitDiffuse(skia.Point3(-.50,-.64,.66),skia.Color(255,247,230),ss,.82*kd,skia.ImageFilters.Blur(sg,sg))
+        c.saveLayer(bd,skia.Paint(ImageFilter=f,BlendMode=skia.BlendMode.kHardLight,Alphaf=al));c.drawPath(q,P('#ffffff'));c.restore()
+    if spec:
+        f=skia.ImageFilters.DistantLitSpecular(skia.Point3(-.5,-.7,.55),skia.Color(255,244,214),w*.4,spec,16,skia.ImageFilters.Blur(max(1,w*.10),max(1,w*.10)))
+        c.saveLayer(bd,skia.Paint(ImageFilter=f,BlendMode=skia.BlendMode.kScreen));c.drawPath(q,P('#ffffff'));c.restore()
+    c.restore()
+_M={'#c9973f','#d9dfe2','#c4cacd','#ecd08a','#a9e2ee','#d3d9db','#a9afb3','#565a63','#8d939a','#ccd3d6','#d2d8da','#b8862f','#8a8f98'}
+def line(c,pts,lw=2,col=INK,a=1,n=8):
+    u=upx(c)
+    if a<.3 or lw<u*.22:return
+    c.drawPath(curve(pts,n),P(col,min(1,a*1.3),max(lw,u*1.05)))
+def _lum(k):r,g,b=(int(k.lstrip('#')[i:i+2],16) for i in(0,2,4));return .3*r+.59*g+.11*b
 def brush(c,pts,w0,w1=.3,col=INK,a=1,n=8):
-    """붓 획: 가운데가 굵고 끝이 가늘어요"""
-    c.drawPath(limb(pts,[w1,w0,w0*.8,w1],n,False),P(col,a))
+    u=upx(c)
+    if a<.3 or w0<u*.2:return
+    w0=max(w0,u*.62);q=limb(pts,[max(w1,u*.45),w0,w0*.9,max(w1,u*.4)],n,False)
+    if w0>u*1.5 and col!=INK and _lum(col)>38:ink(c,q,col,1,.4,.25)
+    else:c.drawPath(q,P(col,min(1,a*1.3)))
+def skinny(k):r,g,b=(int(k.lstrip('#')[i:i+2],16) for i in(0,2,4));return r>150 and 12<r-g<75 and 15<g-b<75
 # ---- 무늬
 def fur(col,n=120,L=14,ang=1.2,lw=1.6,a=.55,sp=.5):
     def f(c,b):
-        for _ in range(n):
-            x,y=rnd.uniform(b.left(),b.right()),rnd.uniform(b.top(),b.bottom());t=ang+rnd.uniform(-sp,sp);l=L*rnd.uniform(.6,1.3)
-            brush(c,[(x,y),(x+math.cos(t)*l*.5+1,y+math.sin(t)*l*.5),(x+math.cos(t+.25)*l,y+math.sin(t+.25)*l)],lw,.2,col,a,3)
+        u=upx(c);n_=int(min(n*.5,b.width()*b.height()/(u*u*26)));lw_=u*.9;L_=max(L,u*3)
+        for k in range(n_):
+            x,y=rnd.uniform(b.left(),b.right()),rnd.uniform(b.top(),b.bottom());t=ang+rnd.uniform(-sp,sp);l=L_*rnd.uniform(.6,1.2);q=rnd.random()
+            brush(c,[(x,y),(x+math.cos(t)*l*.5+1,y+math.sin(t)*l*.5),(x+math.cos(t+.3)*l,y+math.sin(t+.3)*l)],lw_,u*.7,col if q<.6 else lt(col,.45),.9,3)
     return f
 def scales(col,s=14,a=.6,lw=1.4):
+    s0=s
     def f(c,b):
+        u=upx(c);s=max(s0,u*5);lw=u*.95
         y=b.top();k=0
         while y<b.bottom()+s:
             x=b.left()-(s/2 if k%2 else 0)
             while x<b.right()+s:
-                c.drawArc(skia.Rect.MakeXYWH(x,y-s*.6,s,s*1.1),10,160,False,P(col,a,lw));x+=s
+                c.drawArc(skia.Rect.MakeXYWH(x,y-s*.6,s,s*1.1),10,160,False,P(col,.85,lw))
+                x+=s
             y+=s*.55;k+=1
     return f
 def folds(col,n=7,a=.5,lw=2,ang=1.45):
     def f(c,b):
-        for i in range(n):
-            x=b.left()+b.width()*(i+rnd.uniform(.1,.9))/n;y=b.top()+b.height()*rnd.uniform(0,.4);l=b.height()*rnd.uniform(.4,.8)
-            brush(c,[(x,y),(x+math.cos(ang)*l*.5+rnd.uniform(-4,4),y+l*.5),(x+math.cos(ang)*l,y+l)],lw,.3,col,a,5)
+        u=upx(c);m=max(1,int(min(n,b.width()/(u*5))))
+        for i in range(m):
+            x=b.left()+b.width()*(i+rnd.uniform(.2,.8))/m;y=b.top()+b.height()*rnd.uniform(-.05,.35);l=b.height()*rnd.uniform(.45,.85)
+            c.drawPath(curve([(x,y),(x+math.cos(ang)*l*.5+rnd.uniform(-1,1)*u,y+math.sin(ang)*l*.5),(x+math.cos(ang)*l,y+math.sin(ang)*l)],5),P(col,min(.9,a*1.1),u*1.0))
     return f
 def spots(col,n=18,r=6,a=.7):
     def f(c,b):
@@ -109,7 +147,9 @@ def stripes(col,n=8,w=5,a=.85):
             x=b.left()+b.width()*(i+.5)/n+rnd.uniform(-4,4);brush(c,[(x,b.top()-4),(x+rnd.uniform(-8,8),b.top()+b.height()*.25),(x+6,b.top()+b.height()*.55)],w,.3,col,a)
     return f
 def studs(col,s=15,r=2.2):
+    s0,r0=s,r
     def f(c,b):
+        u=upx(c);s=max(s0,u*3.2);r=max(r0,u*.62)
         y=b.top()+s/2;k=0
         while y<b.bottom():
             x=b.left()+(s/2 if k%2 else 0)
@@ -121,7 +161,10 @@ def many(*fs):
     def f(c,b):
         for g in fs:g(c,b)
     return f
+NOG=False
 def glow(c,x,y,r,col,a=.8):
+    if NOG:return
+    if r<upx(c)*3:return
     p=skia.Paint(AntiAlias=True);p.setShader(skia.GradientShader.MakeRadial((x,y),r,[H(col,a),H(col,a*.35),H(col,0)],[0,.4,1]));c.drawCircle(x,y,r,p)
 def flame(c,x,y,r,cols=('#1f6f86','#4fc3c8','#e9fff2'),a=.95):
     """도깨비불"""
@@ -139,6 +182,24 @@ def cloud(c,x,y,w,col='#e8dfca',a=1,ln=INK,lw=2):
 def surf(w,h):
     s=skia.Surface(w,h);return s,s.getCanvas()
 def save(s,f,q=86):
-    im=s.makeImageSnapshot();import numpy as np;from PIL import Image
-    a=im.toarray(colorType=skia.kRGBA_8888_ColorType);I=Image.fromarray(a,'RGBA')
-    return I
+    im=s.makeImageSnapshot();from PIL import Image
+    return Image.fromarray(im.toarray(colorType=skia.kRGBA_8888_ColorType),'RGBA')
+BAY=None
+def dot(c,x,y,w,h,col):
+    """눈처럼 또렷해야 하는 것: 점 자리에 딱 맞춰 w×h 점"""
+    p=c.getTotalMatrix().mapXY(x,y);X=round(p.x()/SS-w/2)*SS;Y=round(p.y()/SS-h/2)*SS;c.save();c.resetMatrix();c.drawRect(skia.Rect.MakeXYWH(X,Y,w*SS,h*SS),P(col));c.restore()
+def pixel(im,colors=32,edge=1,solid=0,sat=1.12,dith=0):
+    """큰 그림 → 점 그림. im 은 목표의 SS배"""
+    import numpy as np;from PIL import Image
+    w,h=im.width//SS,im.height//SS;A=np.asarray(im.convert('RGBA'),np.float32)[:h*SS,:w*SS]/255;a=A[...,3:];C=A[...,:3]*a
+    f=lambda X:X.reshape(h,SS,w,SS,-1).mean((1,3));al=f(a);rgb=f(C)/np.maximum(al,1e-4);l=rgb@np.array([.3,.59,.11],np.float32);rgb=l[...,None]+(rgb-l[...,None])*sat;rgb=rgb.clip(0,1)
+    op=al[...,0]>(.46 if not solid else -1)
+    if dith:
+        B=np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],np.float32)/16-.47;rgb=(rgb+np.tile(B,(h//4+1,w//4+1))[:h,:w,None]*dith).clip(0,1)
+    I=Image.fromarray((rgb*255).astype('uint8'));px_=np.asarray(I)[op]
+    if len(px_):
+        pal=Image.fromarray(px_[None]).quantize(colors,method=Image.Quantize.MEDIANCUT,kmeans=2);I=I.quantize(palette=pal,dither=Image.Dither.NONE).convert('RGB')
+    o=np.zeros((h,w,4),np.uint8);o[...,:3]=np.asarray(I);o[...,3]=op*255
+    if edge:
+        q=np.pad(op,1);n=(q[:-2,1:-1]|q[2:,1:-1]|q[1:-1,:-2]|q[1:-1,2:])&~op;o[n]=(24,14,22,255)
+    o[o[...,3]==0]=0;return Image.fromarray(o,'RGBA')

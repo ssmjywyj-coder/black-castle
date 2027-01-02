@@ -25,9 +25,9 @@ def giwa(c,x,y,w,h,col='#39424a',L=3,snow=0,ov=.14,dan=1):
     """기와지붕. (x,y)=처마 가운데, w 처마 폭, h 지붕 높이"""
     a=w*.5*(1+ov);t=w*.34
     q=poly(spl([(x-a,y-h*.16),(x-w*.3,y+h*.06),(x,y+h*.1),(x+w*.3,y+h*.06),(x+a,y-h*.16)],6)+spl([(x+a,y-h*.16),(x+w*.4,y-h*.42),(x+t,y-h)],6)+spl([(x+t,y-h),(x,y-h*.9),(x-t,y-h)],6)+spl([(x-t,y-h),(x-w*.4,y-h*.42),(x-a,y-h*.16)],6))
-    ink(c,q,col,L,.4,.25);c.save();c.clipPath(q,skia.ClipOp.kIntersect,True);n=max(8,int(w/17))
+    ink(c,q,col,L,.4,.25);c.save();c.clipPath(q,skia.ClipOp.kIntersect,True);n=max(4,int(min(w/17,w/(upx(c)*3.4))))
     for i in range(n+1):
-        u=i/n*2-1;line(c,[(x+u*t,y-h*.95),(x+u*(t+a)*.53,y-h*.45),(x+u*a,y+h*.1)],max(2,w/n*.2),dk(col,.6),.8);line(c,[(x+u*t-2,y-h*.95),(x+u*(t+a)*.53-2,y-h*.45),(x+u*a-2,y+h*.1)],max(1,w/n*.07),lt(col,.4),.6)
+        u=i/n*2-1;n>6 and line(c,[(x+u*t,y-h*.95),(x+u*(t+a)*.53,y-h*.45),(x+u*a,y+h*.1)],max(2,w/n*.2),dk(col,.6),.8);line(c,[(x+u*t-2,y-h*.95),(x+u*(t+a)*.53-2,y-h*.45),(x+u*a-2,y+h*.1)],max(1,w/n*.07),lt(col,.4),.6)
     if snow:c.drawPath(blob([(x-a,y-h*.3),(x-t,y-h*1.1),(x+t,y-h*1.1),(x+a,y-h*.3),(x+w*.3,y-h*.34),(x,y-h*.22),(x-w*.3,y-h*.38)]),P('#eef1ee',.93))
     c.restore();ink(c,limb(spl([(x-t*1.04,y-h*1.04),(x,y-h*.92),(x+t*1.04,y-h*1.04)],6),[h*.07,h*.06,h*.07],2),dk(col,.15),L)
     for d in(-1,1):ink(c,limb([(x+d*t,y-h),(x+d*w*.41,y-h*.42),(x+d*a,y-h*.18)],[h*.05,h*.045,h*.05]),dk(col,.1),L*.9);ink(c,circ(x+d*t*1.06,y-h*1.08,h*.1),dk(col,.05),L*.9)
@@ -149,12 +149,23 @@ def table(c,x,y,w,food=1,L=3):
 def cave(c,w,h):
     q=skia.Path();q.addRect(skia.Rect.MakeWH(w,h));r=random.Random(4);hole=blob([(w*.5+math.cos(a)*w*(.43+r.uniform(-.04,.04)),h*.46+math.sin(a)*h*(.34+r.uniform(-.02,.02))) for a in [i*math.pi/7 for i in range(14)]]);ink(c,skia.Op(q,hole,skia.PathOp.kDifference_PathOp),'#3a322e',5,.3,.1,folds('#120e0c',60,.5,6,1.2))
 def yk(c,k,x,y,s,f=1,a=1):
-    """미리 그려 둔 요괴를 불러와 놓아요. y=발"""
-    im=skia.Image.open(f'/tmp/comp_{k}.png');J=POS['dragan_old' if k=='dragan' else k];r=J['r'];c.save();c.translate(x,y);c.scale(f*s/r,s/r);c.drawImage(im,-(300+60)*r,-(590+60)*r,skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint(Alphaf=a));c.restore()
+    """요괴를 이 그림 크기에 맞춰 바로 그려요. y=발"""
+    import mkyokai;c.save();c.translate(x,y);c.scale(f*s,s);c.translate(-300,-590);mkyokai.drawk(k,lambda L:c);c.restore()
 def vign(c,w,h,a=.6):
     p=skia.Paint();p.setShader(skia.GradientShader.MakeRadial((w/2,h*.45),h*.68,[H('#000000',0),H('#000000',0),H('#0a0808',a)],[0,.55,1]));c.drawRect(skia.Rect.MakeWH(w,h),p)
 _G=None
 def paper(im,a=.10):
-    """한지 결"""
-    global _G;import numpy as np;from PIL import Image,ImageFilter
-    w,h=im.size;rs=np.random.RandomState(3);n=rs.normal(0,1,(h,w));n2=np.array(Image.fromarray((rs.rand(h//3+1,w//9+1)*255).astype('uint8')).resize((w,h),Image.BICUBIC)).astype(float)/255-.5;A=np.array(im.convert('RGB')).astype(float);A=A*(1+a*n2[...,None]+a*.22*n[...,None]);return Image.fromarray(A.clip(0,255).astype('uint8'))
+    return im
+def paper_old(im,a=.10):
+    """붓질 느낌, 빛 번짐, 색 정리, 한지 결"""
+    global _G;import numpy as np,cv2;from PIL import Image
+    A=np.array(im.convert('RGB'));h,w=A.shape[:2];O=cv2.xphoto.oilPainting(A,2,1);A=cv2.addWeighted(A,.52,O,.48,0).astype(np.float32)/255
+    L=A@np.array([.3,.59,.11],np.float32);B=cv2.GaussianBlur(A*np.clip((L[...,None]-.52)*2.4,0,1),(0,0),w*.016)+.6*cv2.GaussianBlur(A*np.clip((L[...,None]-.6)*2.4,0,1),(0,0),w*.05);A=1-(1-A)*(1-np.clip(B*.55,0,.8))
+    D=A-cv2.GaussianBlur(A,(0,0),w*.012);A=A+D*.26
+    L=(A@np.array([.3,.59,.11],np.float32))[...,None];A=A*(1+.10*(L-.5))+np.array([-.012,.0,.016],np.float32)*(1-L)+np.array([.022,.010,-.016],np.float32)*L
+    rs=np.random.RandomState(3);n=rs.normal(0,1,(h,w)).astype(np.float32);n2=cv2.resize(rs.rand(h//3+1,w//9+1).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)-.5
+    A=A*(1+a*.7*n2[...,None]+a*.16*n[...,None]);return Image.fromarray((A.clip(0,1)*255).astype('uint8'))
+
+def sheet(W,H,z):
+    """W×H 좌표를 z배 점 수로 그리는 캔버스"""
+    s=skia.Surface(int(W*z)*SS,int(H*z)*SS);c=s.getCanvas();c.scale(z*SS,z*SS);return s,c

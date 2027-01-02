@@ -1,7 +1,9 @@
-/* 그믐방울 화면 옷: 뇌록 먹판, 한지 글자, 단청 띠 */
-:root{--dan:repeating-linear-gradient(90deg,#a8371f 0 10px,#e8d9b0 10px 12px,#2f6a58 12px 22px,#e8d9b0 22px 24px,#1f4a63 24px 34px,#e8d9b0 34px 36px,#c9973f 36px 42px,#e8d9b0 42px 44px)}
-.go,.buy.gold,#obN,.y{border-radius:14px 4px 14px 4px!important}
-.go{background:linear-gradient(180deg,#c24a2c,#8f2f1c)!important;border:2px solid #e8d9b0!important;box-shadow:0 0 0 3px #17463b,0 6px 18px #000a!important;color:#fff6e0!important;clip-path:none!important}
-#pan::before,#pop>div::before{content:"";display:block;height:5px;background:var(--dan);border-radius:2px}
+/* 그믐방울 화면 옷: 도트 그림, 도트 글꼴, 각진 테, 단청 띠 */
+:root{--dan:repeating-linear-gradient(90deg,#a8371f 0 8px,#e8d9b0 8px 10px,#2f6a58 10px 18px,#e8d9b0 18px 20px,#1f4a63 20px 28px,#e8d9b0 28px 30px,#c9973f 30px 36px,#e8d9b0 36px 38px)}
+*,*::before,*::after{image-rendering:pixelated;border-radius:0!important}
+.skb,#stick,#stick i,.cell .bd{border-radius:0!important}
+.go,.buy.gold,.y{clip-path:none!important;background:linear-gradient(#d65a34 0 46%,#b2401f 46% 100%)!important;border:2px solid #2a120c!important;box-shadow:inset 2px 2px 0 #f0936a,inset -2px -2px 0 #7a2613!important;color:#fff6e0!important;text-shadow:1px 1px 0 #5a1a0c!important}
+.buy:not(.gold),.b{box-shadow:inset 1px 1px 0 #ffffff26,inset -1px -1px 0 #00000060}
+#pan::before,#pop>div::before{content:"";display:block;height:4px;background:var(--dan)}
 #hd::after{content:"";display:block;height:4px;margin-top:8px;background:var(--dan)}
 html:lang(en) .over.ti h1{background-image:url(assets/logo_en.webp)!important}html:lang(ja) .over.ti h1{background-image:url(assets/logo_ja.webp)!important}html:lang(zh-Hans) .over.ti h1{background-image:url(assets/logo_zh.webp)!important}

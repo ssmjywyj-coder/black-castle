@@ -2,6 +2,9 @@
 from ink import *
 def tf(c,x,y,s,f=1,rot=0):
     c.save();c.translate(x,y);c.rotate(rot);c.scale(s*f,s)
+def bd_(g):return g('beard')
+def _lumeye(k):
+    r,g,b=(int(k.lstrip('#')[i:i+2],16) for i in(0,2,4));return max(r,g,b)>90
 def head(c,x,y,r,sp,f=1,view='q',rot=0):
     """얼굴 반지름 r. 단위 100"""
     sp={a:b for a,b in sp.items() if b is not None};s=r/100;tf(c,x,y,s,f,rot);g=sp.get;L=max(5,2.0/s if r<26 else 5.5);sk=g('skin',SKN);hc=g('hairc','#221a1a');hat=g('hat');old=g('old');fem=g('fem');bk=view=='back'
@@ -21,8 +24,14 @@ def head(c,x,y,r,sp,f=1,view='q',rot=0):
         for bx in(-38+o*1.6,46+o):glow(c,bx,34,26,'#c8583a',.35 if not old else .18)
         ec=INK;ey=2;ex=(-36+o*1.3,40+o*.9)
         br=g('brow',0);bw=g('browc',hc)
+        u_=upx(c)
         for i,X in enumerate(ex):
             d=-1 if i==0 else 1
+            if 100/u_<15:
+                hb=g('smile') or g('closed');big=100/u_>9.5
+                dot(c,X,ey+(4 if hb else 0),2 if hb and big else 1,1 if hb else 2,g('eye','#20120f') if _lumeye(g('eye','#20120f')) else '#20120f')
+                if big and not hb and (old or g('mad') or bd_(g)):dot(c,X,ey-26,2,1,bw)
+                continue
             brush(c,[(X-24,-30+(br*9 if d>0 else -br*9)*1),(X,-38),(X+24,-30+(-br*9 if d>0 else br*9))],11 if not fem else 6,2,bw)
             if g('mad'):brush(c,[(X-d*26,-20),(X+d*20,-38)],13,3,bw)
             if g('smile'):brush(c,[(X-20,ey+4),(X,ey-8),(X+20,ey+4)],8,2,ec)
@@ -30,7 +39,8 @@ def head(c,x,y,r,sp,f=1,view='q',rot=0):
             else:
                 e=poly(spl([(X-23,ey+3),(X-6,ey-11),(X+12,ey-10),(X+24,ey+1),(X+8,ey+10),(X-10,ey+9)],6,True));c.drawPath(e,P('#f8f0df'));c.save();c.clipPath(e,skia.ClipOp.kIntersect,True);c.drawCircle(X+3+g('look',4),ey-1,10.5,P(g('eye','#2c1a14')));c.restore();c.drawCircle(X+6+g('look',4),ey-5,3,P('#ffffff'))
                 brush(c,[(X-25,ey+2),(X-5,ey-13),(X+14,ey-11),(X+27,ey-1)],8 if not fem else 9,2,ec)
-        nx=10+o*1.6;brush(c,[(nx-4,-8),(nx+13,26),(nx-2,33)],5,1.5,dk(sk,.65))
+        tiny=100/upx(c)<15
+        nx=10+o*1.6;tiny or brush(c,[(nx-4,-8),(nx+13,26),(nx-2,33)],5,1.5,dk(sk,.65))
         my=56;mx=6+o*1.2
         if g('grin'):ink(c,blob([(mx-26,my-5),(mx,my),(mx+27,my-6),(mx+12,my+16),(mx-10,my+16)]),'#7c2018',L*.6,0,0);c.drawRect(skia.Rect.MakeXYWH(mx-18,my-3,36,6),P('#fff8e8'))
         else:
@@ -181,7 +191,7 @@ POSE={# 앞다리, 뒷다리 (엉덩이 기준 무릎,발), 팔(어깨 기준 �
 }
 def figure(c,x,y,h,sp,pose='stand',f=1,view='q',rot=0,wpn=True):
     """발끝 (x,y), 키 h"""
-    s=h/200;tf(c,x,y,s,f,rot);g=sp.get;L=max(2.1,1.5/s);p=POSE[pose];ln=p['ln'];dy=p.get('dy',0);k=g('robe',JJ);u=g('under',WHT);t=g('trou','#d9cfb8');bk=view=='back';arm=g('armor');fat=g('fat',1)
+    s=h/196;tf(c,x,y,s,f,rot);c.scale(1.16,.70);g=sp.get;L=max(2.1,1.5/s);p=POSE[pose];ln=p['ln'];dy=p.get('dy',0);k=g('robe',JJ);u=g('under',WHT);t=g('trou','#d9cfb8');bk=view=='back';arm=g('armor');fat=g('fat',1)
     sh=lambda q,i=0:(q[0]*fat+ln*.9,q[1]+(0))
     hip=(0,-96+dy);nk=(ln,-158+dy)
     if view!='none':c.drawPath(circ(4,0,46*fat,9),P('#000000',.35,0,4))
@@ -235,7 +245,7 @@ def figure(c,x,y,h,sp,pose='stand',f=1,view='q',rot=0,wpn=True):
     if not bk:brush(c,[(3,-97+dy),(10,-78+dy),(6,-58+dy)],5,1.6,be);brush(c,[(3,-97+dy),(1,-80+dy),(-5,-66+dy)],4.6,1.6,be)
     # 머리
     if g('cape') and bk:ink(c,blob([(-18,-154+dy),(18,-154+dy),(38,-90+dy),(50,-22),(0,-12),(-50,-22),(-38,-90+dy)]),g('cape'),L,tex=folds('#000000',8,.45,3.4));bk and g('emb') and bellmark(c,0,-96+dy,15,g('emb'))
-    head(c,ln*1.35,-176+dy,g('hr',17),{**sp},1,view,ln*.4)
+    c.save();c.scale(1/1.16,1/.70);head(c,ln*1.35*1.16,(-158+dy)*.70-25,g('hr',17)*2.0,{**sp},1,view,ln*.25);c.restore()
     # 앞팔과 무기
     W=sh(p['a'][1]);w=g('wpn') if wpn else None
     if w and pose=='bow' or w=='bow' and pose!='bow':

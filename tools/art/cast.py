@@ -1,7 +1,7 @@
 # 나오는 사람들
 from ink import *
 K=dict(robe='#23506b',under=WHT,armor='#2c4f63',stud=GLD,pauld='#b8862f',hat='helm',hatc='#4b5560',flap='#2c4f63',wpn='sain',shield='#8c5a2a',belt=RED,slv=9,hem=-44,cape='#173a4e',emb=GLD,trim=GLD,brow=.6)
-B=dict(robe='#7a2f1e',under='#d8c39a',hat='hopi',fur='#c98236',wpn='woldo',belt='#2b2322',slv=8,bare=1,hem=-52,beard='m',mad=1,fat=1.18,trou='#4a3a34',vest='#3c2a26',skin='#cf9468',trim='#d8a24a',cape='#5a2016',emb='#e8b45a')
+B=dict(robe='#7a2f1e',under='#d8c39a',hat='hopi',fur='#c98236',wpn='woldo',belt='#2b2322',slv=8,bare=1,hem=-52,beard='m',mad=1,fat=1.18,trou='#4a3a34',vest='#3c2a26',skin='#cf9468',wrot=4,ws=.82,trim='#d8a24a',cape='#5a2016',emb='#e8b45a')
 A=dict(robe='#4c7a58',under=WHT,hat='jeonrip',hatc='#2c3a30',wpn='bow',quiver=1,belt='#6a3a22',slv=9,hem=-46,vest='#2f4f3c',fem=1,braid=1,cape='#24402f',emb='#d9c27a')
 M=dict(robe='#ece2cc',under='#2b2a38',collar='#1d1c26',hat='gat',wpn='bell',off='talis',offrot=-20,belt='#5d2f52',slv=17,hem=-16,wide=34,trim='#1d1c26',beard='s',vest='#4d3b66',cape='#3a2c50',emb='#e0c060',trou='#cfc4ae')
 D=dict(robe='#2a2634',under='#8f2f22',collar='#8f2f22',hat='bok',hatc='#1b1822',mask='#1b1822',wpn='dagger',off='dagger',offrot=-120,belt='#8f2f22',slv=8,hem=-56,trou='#1f1c28',wrap='#6b6474',mad=1,cape='#1a1722',emb='#b94a34',trim='#8f2f22')
@@ -33,7 +33,7 @@ LORDS=dict(
  nera=dict(robe='#4c2a58',under='#d9c3d6',vest='#2c1a38',fem=1,hat='jokduri',long=1,wpn='fan',slv=18,hem=-8,wide=40,belt='#c4974a',trim='#b06a9a',skin='#efd2bc',eye='#6a2c7a',cape='#22142c',closed=0,look=-2),
  edelbar=dict(robe='#b08a46',under='#efe6cf',vest='#6a5426',hat='jeongja',old=1,beard='l',beardc='#efe9da',hairc='#d9d2c2',browc='#efe9da',wpn='gold',slv=17,hem=-12,wide=36,belt='#5a3a1c',trim='#5a3a1c',cape='#7a5c28'))
 STORY=dict(
- mentor=dict(robe='#56616b',vest='#2c3138',fur='#e9e2d2',hat='gat',old=1,beard='l',beardc='#eae4d6',hairc='#cfc9bd',browc='#eae4d6',wpn='axe',slv=12,hem=-26,cape='#2c3138',wide=32,belt='#a8371f'),
+ mentor=dict(wrot=3,ws=.95,robe='#56616b',vest='#2c3138',fur='#e9e2d2',hat='gat',old=1,beard='l',beardc='#eae4d6',hairc='#cfc9bd',browc='#eae4d6',wpn='axe',slv=12,hem=-26,cape='#2c3138',wide=32,belt='#a8371f'),
  smith=dict(robe='#6b4428',hat='bun',hatc='#2f2c34',beard='m',hairc='#3c2c24',skin='#b87a50',bare=1,fat=1.25,vest='#33241c',wpn=None,hem=-50,grin=0),
  minister=dict(robe='#9c2a24',under='#1d1a22',hat='gat',hatc='#6a1c18',beard='m',wpn=None,slv=18,hem=-8,wide=36,belt='#1d1a22',frown=1,brow=1,look=-6,trim='#c9973f',skin='#d8b296'),
  soldier=dict(robe='#4f7f96',hat='jeonrip',hatc='#2a3f4c',wpn='spear',slv=9,hem=-46,belt='#dfe6e4',beard='s'),
