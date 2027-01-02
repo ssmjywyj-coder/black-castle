@@ -35,7 +35,7 @@ for l,t,f,z in(('en','MOONLESS BELL','/usr/share/fonts/opentype/noto/NotoSerifCJ
     _,w=tpath(t,F_,z,0,0,4);q,_=tpath(t,F_,z,703-w/2,300+z*.36,4);bb=q.getBounds();p=P('#f2e7cb');p.setShader(skia.GradientShader.MakeLinear([(0,bb.top()),(0,bb.bottom())],[H('#fff8e4'),H('#f0dfb4'),H('#c99f52')],[0,.5,1]));c.drawPath(q,P('#0c0f10',1,z*.18));c.drawPath(q,P('#3f7a63',1,z*.07));c.drawPath(q,p);img(s).save(A+f'logo_{l}.webp',quality=90)
 # ---- 타이틀
 def title(w,h,cx,sc,f):
-    s,c=surf(w,h);c.scale(1,1);sky(c,w,h,'night');themoon(c,cx+150*sc,h*.16,64*sc);mount(c,w,h*.44,h*.16,'#2b4650',5,3);mount(c,w,h*.5,h*.1,'#21383f',6,8)
+    s,c=surf(w,h);c.scale(1,1);sky(c,w,h,'night');w>1000 and themoon(c,cx+150*sc,h*.16,64*sc);mount(c,w,h*.44,h*.16,'#2b4650',5,3);mount(c,w,h*.5,h*.1,'#21383f',6,8)
     palace(c,cx-10*sc,h*.545,360*sc,250*sc);mist(c,w,h*.53,6,'#b9cfc8',.35);paving0(c,w,h*.54,h);
     for x,y,z in((cx-330*sc,h*.64,1.25),(cx+335*sc,h*.64,1.25)):hanok(c,x,y,330*sc*z,250*sc*z)
     for i in range(7):

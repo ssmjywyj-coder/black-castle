@@ -1,9 +1,9 @@
-# 혈맹주 (가제)
+# 그믐방울
 
-혈맹을 키우고 성을 차지하는 중세 방치형 게임 시안이에요. 결제는 되지 않고, 상대는 모두 가상이에요.
+그믐밤마다 깨어나는 옛이야기 요괴를 물리치고, 솟대를 세워 산성을 지키는 조선 퇴마사 방치형 게임 시안이에요. 결제와 광고는 없고, 상대는 모두 컴퓨터가 움직여요.
 
 - 코드와 그림: 모든 권리 보유. 허락 없이 쓸 수 없어요.
+- 그림 만드는 코드: `tools/art` · 글과 번역 바꾸는 코드: `tools/text` · 약관 만드는 코드: `tools/legal`
 - three.js r160: MIT (`lib/THREE-LICENSE.txt`)
-- 인물 기본 몸: MakeHuman CC0 1.0
-- 글꼴: Noto Serif KR에서 추린 글자, SIL Open Font License 1.1 (https://openfontlicense.org)
-- 혈맹원 초상화, 장비, 상자, 바닥 그림: 직접 그림
+- 인물 기본 몸: MakeHuman CC0 1.0 (갓, 전립, 투구 같은 쓰개는 직접 만듦)
+- 글꼴: 고운바탕, 연성체 SIL OFL 1.1 (`lib/GowunBatang-OFL.txt`, `lib/YeonSung-OFL.txt`)
