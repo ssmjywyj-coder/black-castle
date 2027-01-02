@@ -6,5 +6,7 @@
 .buy:not(.gold),.b{box-shadow:inset 1px 1px 0 #ffffff26,inset -1px -1px 0 #00000060}
 #pan::before,#pop>div::before{content:"";display:block;height:4px;background:var(--dan)}
 #hd::after{content:"";display:block;height:4px;margin-top:8px;background:var(--dan)}
-html:lang(en) .over.ti h1{background-image:url(assets/logo_en.webp)!important}html:lang(ja) .over.ti h1{background-image:url(assets/logo_ja.webp)!important}html:lang(zh-Hans) .over.ti h1{background-image:url(assets/logo_zh.webp)!important}
+html:lang(en):not(:lang(ko)):not(:lang(xx)) body .over.ti h1{background-image:url(assets/logo_en.webp)!important}html:lang(ja):not(:lang(ko)):not(:lang(xx)) body .over.ti h1{background-image:url(assets/logo_ja.webp)!important}html:lang(zh-Hans):not(:lang(ko)):not(:lang(xx)) body .over.ti h1{background-image:url(assets/logo_zh.webp)!important}
 html:lang(en) #nav button{font-size:10.5px!important;letter-spacing:-.04em;white-space:nowrap;padding-left:0!important;padding-right:0!important}
+.tbg img{object-position:50% 0!important}html #intro.over.ti.ti>div.tbg{top:0!important;bottom:auto!important}html:not(:lang(ko)):not(:lang(xx)) body .over.ti.ti h1+p.subt{top:calc(max(56px,calc(var(--uh)*7)) + calc(var(--uw)*30))!important}html:lang(en) body .over.ti.ti h1+p.subt.subt{font-size:13px!important}
+html:not(:lang(ko)):not(:lang(xx)) body .over.ti h1{background-position:50% 50%!important;background-size:contain!important;background-repeat:no-repeat!important;height:calc(var(--uw)*29)!important;width:calc(var(--uw)*66)!important;max-width:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}

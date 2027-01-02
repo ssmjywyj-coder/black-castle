@@ -94,7 +94,7 @@ IX=recolor(IX);ST=recolor(ST)
 EXTRA=open('skin.css',encoding='utf8').read()
 # ---- 코드 안의 이름·저장 이름·그림 파일
 def code(s):
-    s=s.replace('castle_','geumeum_').replace('MedKR','GeumKR').replace('assets/logo_red.webp','assets/logo.webp').replace('#16294a','#1f4a63').replace("?v='+'b89474'","?v='+'g1'").replace('.png?v=4','.png?v=g1')
+    s=s.replace('castle_','geumeum_').replace('MedKR','GeumKR').replace('assets/logo_red.webp','assets/logo.webp').replace('#16294a','#1f4a63').replace("?v='+'b89474'","?v='+'g1'").replace('.png?v=4','.png?v=g2')
     s=re.sub(r'@font-face\{font-family:GeumKR;[^}]*\}','@font-face{font-family:GeumKR;src:url(assets/dot.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:GeumKR;src:url(assets/dotb.woff2) format("woff2");font-weight:600 900;font-display:swap}@font-face{font-family:GeumJA;src:url(assets/dot.woff2) format("woff2");font-weight:400 900;font-display:swap}',s);s=s.replace('html:lang(ja) input{font-family:','html:lang(ja) input{font-family:GeumJA,');s=re.sub(r':root\{--ph:url\(data:[^)]*\)\}',':root{--ph:none}',s);return s
 IX=code(IX);ST=code(ST)
 def sub(s,a,b,n=1):
@@ -186,5 +186,8 @@ IX=sub(IX,"['','선명하게','자동 조절']","['','고운 도트','기본']")
 IX=sub(IX,'k.position.y=5.65;',"k.position.y=5.78;k.scale.set(2.3,.95,.95);k.material.color.set(0x7a5230);k.material.metalness=0;k.material.roughness=.9;{const q=(G,x,y,sx,sy,sz)=>{const m=new THREE.Mesh(G,k.material);m.position.set(x,y,0);m.scale.set(sx,sy,sz);k.add(m)};const S0=new THREE.SphereGeometry(.1,9,7);q(S0,.13,.17,.42,1.5,.9);q(S0,.17,.31,.62,.95,1);q(new THREE.ConeGeometry(.045,.16,6).rotateZ(-Math.PI/2),.27,.3,.6,1,1);q(new THREE.ConeGeometry(.09,.3,6).rotateZ(Math.PI/2),-.22,.03,.7,.6,1);q(new THREE.BoxGeometry(.5,.05,.05),0,-.19,1,1,1)}")
 # 바탕에서도 나던 그림 못 찾음 오류(강철이는 따로 그려요)
 IX=sub(IX,"a.sz=5;a.itr=a.it0=2;enTex(a.en);","a.sz=5;a.itr=a.it0=2;a.en!=='dragon'&&enTex(a.en);")
+# 영어·일본어·중국어 첫 화면에 글자로 얹던 원래 게임 이름 (로고 그림이 대신해요)
+IX,n=re.subn(r"content:'(?:血盟主|BLOODLORD)'","content:none",IX);assert n==2,n
+IX=re.sub(r'BLOODLORD\w*(?:\.zip)?','그믐방울',IX)
 open(OUT+'index.html','w',encoding='utf8').write(IX);open(OUT+'story.html','w',encoding='utf8').write(ST)
 print(len(IX),len(ST),{l:len(TR[l]) for l in LN})

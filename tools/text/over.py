@@ -86,7 +86,7 @@ OV='''성문을 여는 중=솟대를 세우는 중|Raising the sotdae|ソッテ�
 왕의 성에 우리 깃발=-|Our sotdae on the Royal Palace|都の宮に我らのソッテ|都城宫殿立起我方立竿
 마을 어귀 #을 깨면 열려요=-|Opens after stage 1-#|市場の入口#をクリアすると開きます|通关集市口#后开放
 공성전은 마을 어귀를 지나면 열려요. 같이 준비해요=-|Ward Battles open past the market. Let's get ready|結界戦は市場の入口を越えると開きます。一緒に準備しましょう|过了集市口就能结界战。一起准备吧
-해 질 녘 마을 광장에 늘어선 새벽기사단=그믐밤, 궁궐 앞에 선 새벽방울문 퇴마사들|The exorcists of Dawn Bell before the palace on a moonless night|晦の夜、宮の前に立つ暁鈴門の退魔師たち|晦夜，立于宫前的晓铃门退魔师们
+해 질 녘 마을 광장에 늘어선 새벽기사단=달밤, 기와지붕에 걸터앉은 도깨비|A dokkaebi sitting on a tiled roof under the moon|月夜、瓦屋根に腰かけたトケビ|月夜，坐在瓦屋顶上的韩国鬼怪
 이름 없는 기사에서 성주까지=그믐밤을 지키는 조선 퇴마사|Joseon Exorcists of the Moonless Night|晦の夜を守る退魔師|守护晦夜的退魔师
 왕의 금고=큰 곳간|Great storehouse|大きな蔵|大粮仓
 왕의 금고 · 이번 달 첫 구매 #배=-|Great storehouse · x# on first buy this month|大きな蔵・今月の初回#倍|大粮仓 · 本月首购#倍
