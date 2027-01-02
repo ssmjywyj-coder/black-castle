@@ -7,6 +7,7 @@ android {
 }
 repositories { google(); mavenCentral() }
 dependencies {
-    implementation project(':capacitor-android')
+    implementation project(":capacitor-android")
+    implementation "androidx.appcompat:appcompat:${rootProject.ext.androidxAppCompatVersion}"
     implementation "com.google.android.gms:play-services-games-v2:20.1.2"
 }
