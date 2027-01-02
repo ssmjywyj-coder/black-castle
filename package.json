@@ -22,7 +22,8 @@
     "@capacitor/preferences": "^9.0.3",
     "@capacitor/splash-screen": "^9.0.3",
     "@capacitor/status-bar": "^9.0.3",
-    "@capgo/capacitor-age-range": "file:vendor/age-range"
+    "@capgo/capacitor-age-range": "file:vendor/age-range",
+    "bl-ranks": "file:vendor/ranks"
   },
   "private": true
 }

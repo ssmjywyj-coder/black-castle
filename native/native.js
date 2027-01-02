@@ -5,13 +5,20 @@ const KEY='bl_save_v1',OPT='bl_opt_v1',keys=()=>Object.keys(localStorage).filter
 const N=window.BLN={ver:'',noti:false,vib:true,asked:0,t:0,dirty:0,wiping:0,
  async opt(){await Pref.set({key:OPT,value:JSON.stringify({noti:this.noti,vib:this.vib,asked:this.asked})})},
  // 저장: 휴대폰이 웹 저장을 비워도 잃지 않게 앱 저장 칸에 한 벌 더 둬요
- saved(){this.dirty=1;if(!this.t)this.t=setTimeout(()=>{this.t=0;this.flush()},8000)},
+ saved(){this.dirty=1;this.rank&&this.rank.tick();if(!this.t)this.t=setTimeout(()=>{this.t=0;this.flush()},8000)},
  async flush(){if(!this.dirty||this.wiping||!has())return;this.dirty=0;const o={};for(const k of keys())o[k]=localStorage.getItem(k);try{await Pref.set({key:KEY,value:JSON.stringify(o)})}catch(e){this.dirty=1}},
  async wipe(){this.wiping=1;clearTimeout(this.t);await Pref.remove({key:KEY});try{await cancel()}catch(e){}},
  async set(k,v){if(k==='noti'&&v){let r={display:'denied'};try{r=await LN.checkPermissions();if(r.display!=='granted')r=await LN.requestPermissions()}catch(e){}v=r.display==='granted';if(!v)say({ko:'휴대폰 설정에서 혈맹주 알림을 켜 주세요',en:'Turn on notifications for BLOODLORD in your phone settings',ja:'端末の設定で通知をオンにしてください',zh:'请在手机设置中开启通知'})}this[k]=!!v;if(k==='noti'){this.asked=1;if(!v)cancel()}if(k==='vib'&&v)this.buzz(1);await this.opt()},
  buzz(n){if(!this.vib||!Hap)return;try{n>1?Hap.notification({type:'SUCCESS'}):Hap.impact({style:'MEDIUM'})}catch(e){}}};
 // 나이대: 법으로 필요한 지역에서만 Apple·Google이 알려 주는 값을 켤 때마다 받아요. 저장하거나 밖으로 보내지 않고, 16세 미만이면 광고 없이 보상을 줘요
 const AR=P('AgeRange');window.BLAGE={kid:false,ready:(async()=>{let kid=false;try{const r=await Promise.race([AR.requestAgeRange({ageGates:[13,16,18],androidAgeSignalsAccess:'whenMandatory'}),new Promise((_,n)=>setTimeout(()=>n(Error('late')),6e4))]);kid=r.status==='SHARING'&&r.ageUpper!=null&&r.ageUpper<16}catch(e){}window.BLAGE.kid=kid;return{kid}})()};
+// 진짜 순위: 아이폰 Game Center, 안드로이드 Play 게임즈. 버튼을 눌러 로그인한 사람만 점수를 보내요
+const RK=P('Ranks'),RKB=C.getPlatform()==='ios'?{pw:'bloodlord.power',wk:'bloodlord.weekly'}:{pw:'__PG_POWER__',wk:'__PG_WEEKLY__'};
+if(RK&&RKB.pw&&RKB.wk){const wk=()=>Math.floor((Date.now()/864e5+3+9/24)/7);let on=false,at=0,bs=false;
+ const week=()=>{const I=window.BLG&&BLG.I;if(!I||typeof I.sc!=='number')return 0;const w=wk();if(!I.gw||I.gw.w!==w)I.gw={w,l:I.sc,p:0};if(I.sc>I.gw.l)I.gw.p+=I.sc-I.gw.l;I.gw.l=I.sc;return Math.floor(I.gw.p)};
+ const send=async f=>{const p=week();if(!on||bs||!f&&Date.now()-at<6e4||!window.BLG||!BLG.on)return;bs=true;at=Date.now();try{await RK.submit({board:RKB.pw,score:Math.floor(BLG.pw||0)});if(p>0)await RK.submit({board:RKB.wk,score:p})}catch(e){}bs=false};
+ N.rank={tick:()=>{send()},async open(k){try{if(!on)on=(await RK.signIn({ask:true})).ok;if(!on)return false;await Pref.set({key:'bl_rank_v1',value:'1'});await send(1);return(await RK.show({board:RKB[k]})).ok}catch(e){return false}}};
+ (async()=>{try{if((await Pref.get({key:'bl_rank_v1'})).value==='1')on=(await RK.signIn({ask:false})).ok}catch(e){}})()}
 const L=()=>(window.BLG&&BLG.lang)||'ko',say=o=>alert(o[L()]||o.ko);
 // 알림: 낮 12시·저녁 8시 대공성 이틀치, 사냥 보상이 가득 찬 때(밤 9시~아침 8시 사이면 아침 8시 30분으로 미뤄요)
 const TX={ko:['왕도 대공성이 열렸어요','혈맹이 깃발 아래 모였어요. 왕좌를 되찾아요!','사냥 보상이 가득 찼어요','상자와 금화를 거두러 오세요'],en:['The Capital siege has begun','Your clan is gathered under the banner. Take the throne!','Hunting rewards are full','Come and collect your boxes and gold'],ja:['王都大攻城が始まりました','血盟が旗の下に集まりました。王座を取り戻そう！','狩りの報酬が満タンです','箱と金貨を受け取りに来てください'],zh:['王都大攻城开始了','血盟已集结在旗下。夺回王座！','狩猎奖励已满','来领取箱子和金币吧']};

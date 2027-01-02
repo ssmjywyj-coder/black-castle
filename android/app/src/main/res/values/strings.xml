@@ -4,4 +4,6 @@
     <string name="title_activity_main">혈맹주</string>
     <string name="package_name">com.ssmjywyj.bloodlord</string>
     <string name="custom_url_scheme">com.ssmjywyj.bloodlord</string>
+    <!-- Play 게임즈 번호: Play Console에서 만든 뒤 넣어요. 비밀값이 아니에요 -->
+    <string name="game_services_project_id" translatable="false"></string>
 </resources>

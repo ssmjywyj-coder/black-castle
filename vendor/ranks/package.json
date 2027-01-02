@@ -1,0 +1,10 @@
+{
+  "name": "bl-ranks",
+  "version": "1.0.0",
+  "description": "혈맹주 순위판: 아이폰 Game Center, 안드로이드 Play 게임즈",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "peerDependencies": { "@capacitor/core": "^9.0.0" },
+  "capacitor": { "ios": { "src": "ios" }, "android": { "src": "android" } }
+}
