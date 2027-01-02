@@ -39,9 +39,10 @@ def rep(t,old,new):
 def ko(t):
     for a,b in EXACT.items(): t=t.replace('"'+a+'"','"'+b[0]+'"').replace("'"+a+"'","'"+b[0]+"'")
     for a,b in LIST.items(): t=t.replace("'"+a+"'","'"+b[0]+"'")
+    t=t.replace('얼마나','얼마~나')
     for r in SUB: t=rep(t,r[0],r[1])
     for r in TERM: t=rep(t,r[0],r[1])
-    return t
+    return t.replace('얼마~나','얼마나')
 TR={}
 for r in SUB:
     if len(r)>4: TR[ko(r[0])]=r[2:5]
@@ -71,7 +72,7 @@ def load():
     for k in L['en']: OLD[k]=[L[n].get(k,'') for n in('en','ja','zh')]
     return L
 import unicodedata
-FIX={'en':[(r'\bClan\b','Host'),(r'\bclan\b','host'),(r'(?i)health potion x#','Wound salve x#'),(r'(?i)healing potions','Wound salves'),(r'(?i)mana potions?','Clarity pills'),(r'Gear (box|chest)','Supply chest'),(r'gear (box|chest)','supply chest'),(r'Skill manual','War manual'),(r'[Ee]nhance scroll','Forging scroll'),(r'Guard charm','Warding talisman'),(r'Luck charm','Fortune talisman'),(r'\bCharms','Talismans'),(r'\bcharms','talismans'),(r'\bcharm','talisman'),(r'Royal vault','Imperial vault'),(r'[Tt]he Red Dragon','Lü Bu'),(r'Red Dragon','Lü Bu'),(r'\b([Aa]) (?=[aeioAEIO]f?[a-z])',r'\1n '),(r'\b([Aa])n (uni|one)',r'\1 \2'),(r'switch generaling','switching generals'),(r'Torncloak|TornCloak','TornCloak'),(r'Capital siege','Luoyang siege'),(r'forge success','forging success'),(r'Forge failed','Forging failed'),(r'First forge success','First forging success')],
+FIX={'en':[(r'\bClan\b','Host'),(r'\bclan\b','host'),(r'(?i)health potion x#','Wound salve x#'),(r'(?i)healing potions','Wound salves'),(r'(?i)mana potions?','Clarity pills'),(r'Gear (box|chest)','Supply chest'),(r'gear (box|chest)','supply chest'),(r'Skill manual','War manual'),(r'[Ee]nhance scroll','Forging scroll'),(r'Guard charm','Warding talisman'),(r'Luck charm','Fortune talisman'),(r'\bCharms','Talismans'),(r'\bcharms','talismans'),(r'\bcharm','talisman'),(r'\bCharm\b','Talisman'),(r'Royal vault','Imperial vault'),(r'[Tt]he Red Dragon','Lü Bu'),(r'Red Dragon','Lü Bu'),(r'\b([Aa]) (?=[aeioAEIO]f?[a-z])',r'\1n '),(r'\b([Aa])n (uni|one)',r'\1 \2'),(r'switch generaling','switching generals'),(r'Torncloak|TornCloak','TornCloak'),(r'Capital siege','Luoyang siege'),(r'forge success','forging success'),(r'Forge failed','Forging failed'),(r'First forge success','First forging success')],
  'ja':[('技術書','兵法書'),('保護の護符|守りの護符|保護のお守り|保護札','護身符'),('首領','敵将'),('赤い竜','呂布'),('王の金庫','皇帝の金庫'),('新しい新入り','新しい新兵'),('盟主、見ました','主公、見ました'),('騎士','盾兵')],
  'zh':[('恢复药水','金疮药'),('法力药水','清心丸'),('保护符','护身符'),('幸运护符','吉祥符'),('形态','武将'),('王之宝库','皇帝宝库'),('卷轴','秘笈'),('强化','锻造'),('屠吕布讨伐','讨伐吕布'),('盟主，','主公，'),('骑士','盾兵')]}
 def fix(v): return [__import__('functools').reduce(lambda a,q:re.sub(q[0],q[1],a),FIX[n],x) for n,x in zip(('en','ja','zh'),v)]
@@ -80,8 +81,9 @@ def i18n(extra):
     for k,v in OLD.items():
         if k in EXACT:
             for n,a in zip(('en','ja','zh'),EXACT[k][1:]): out[n][EXACT[k][0]]=a
+            if ko(k)==k or k=='왕의 성': continue
         nk,nv=trans(k,v)
-        if nv!=v: nv=fix(nv)
+        nv=fix(nv)
         if nk!=k or nv!=v: chg.append((k,nk,nv))
         for n,a in zip(('en','ja','zh'),nv): out[n][nk]=a
     for k,v in extra.items():

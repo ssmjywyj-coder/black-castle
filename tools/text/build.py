@@ -54,12 +54,15 @@ def index():
     t=one(t,"else if(k==='leg')w.l=ssm(338,384,y),w.f=ssm(462,488,y);","else if(k==='leg')w.l=ssm(338,384,y),w.f=ssm(462,488,y);\n   else if(k==='rid'){w.n=[0,0,0,0];w.j=w.b=w.g=0}")
     t=one(t,"if(w.f)rot(p,248,468,w.f*S.ft)","if(w.f)rot(p,240,480,w.f*S.ft*.5)");t=one(t,"if(w.l)rot(p,276,352,w.l*S.lg)","if(w.l)rot(p,262,400,w.l*S.lg*.45)")
     t=one(t,"else{if(w.j)rot(p,343,155,w.j*S.jw);","else{if(k==='rid')rot(p,240,330,S.nk*.10+S.hd*.10);if(w.j)rot(p,343,155,w.j*S.jw*.25);")
+    t=one(t,'const o=b||DGX,z=6.5;','const o=b||DGX,z=5.7;')
     # 안 쓰는 옛 그림판 부르기 끄기, 해골 몸 → 사람 몸
     t=one(t,"function puTex(k){let t=PUT[k];","function puTex(k){return{};let t=PUT[k];")
     t=one(t,"new Crowd(CH[6],50),new Crowd(CH[7],44)]","new Crowd(CH[6],50),new Crowd(CH[6],44)]")
     # 손에 드는 무기: 청룡도와 깃털 부채
     m=re.search(r" mk\('shotgun',\(\)=>\{.*?\n",t);t=t[:m.start()]+" mk('shotgun',()=>{C(wd,0,0,.18,.030,1.75,8);for(const z of[-.62,-.2,.5,.86])C(gd,0,0,z,.040,.03,8);GRD(.34,1.02);BL(.74,.150,.030,1.04,bs);b(EDG,.05,.022,1.38,.028,.010,.5);b(EDG,.05,-.022,1.38,.028,.010,.5);b(bs,-.13,0,1.22,.12,.024,.12);b(Std({color:0xb5271d,roughness:.9}),0,-.07,.94,.07,.13,.07)});\n"+t[m.end():]
     m=re.search(r" mk\('boom',\(\)=>\{.*?\}\)\}\n",t);t=t[:m.start()]+" mk('boom',()=>{const wf=Std({color:0xf1ece0,roughness:.9}),w2=Std({color:0xcfc8b8,roughness:.9});C(wd,0,0,.06,.022,.40);B2(gd,0,0,.27,.05);for(let i=-4;i<=4;i++){const o=new THREE.Mesh(boxG,i&1?w2:wf),a=i*.20;o.position.set(Math.sin(a)*.34,0,.27+Math.cos(a)*.36);o.rotation.y=a;o.scale.set(.085,.016,.56-Math.abs(i)*.02);o.castShadow=true;o.layers.enable(1);SW.add(o)}b(Std({color:0xb5271d,roughness:.9}),0,-.03,-.20,.05,.05,.16)})}\n"+t[m.end():]
+    # 작은 성 그림
+    t=one(t,'<path d="M3 23V10H1V5h3v2h2V5h3v2h2V5h3v2h2V5h3v5h-2v13z" fill="#7a746a" stroke="#0b0c0e"/><path d="M8 23v-6a2 2 0 0 1 4 0v6z" fill="#0c0806"/><path d="M10 5V0h8l-2 2 2 2h-8"','<path d="M4 23v-7h12v7zM6 13V9h8v4z" fill="#d8c49a" stroke="#1a0d0a"/><path d="M0 16c3 0 5-1 6-3h8c1 2 3 3 6 3l-1 2H1zM3 9c2 0 4-1 5-3h4c1 2 3 3 5 3l-1 1.500H4z" fill="#3a6a68" stroke="#1a0d0a" stroke-width=".7"/><path d="M8.500 23v-4h3v4z" fill="#8c2a1e"/><path d="M10 6V0h8l-2 2 2 2h-8"')
     # 로고
     t=one(t,'assets/logo_red.webp','assets/logo_ko.webp',None)
     t=re.sub(r"<style>html:not\(:lang\(ko\)\) \.over\.ti h1\{.*?</style></body>","<style>html:lang(en) .over.ti h1{background-image:url(assets/logo_en.webp)!important}html:lang(ja) .over.ti h1{background-image:url(assets/logo_ja.webp)!important}html:lang(zh-Hans) .over.ti h1{background-image:url(assets/logo_zh.webp)!important}</style></body>",t,flags=re.S)
@@ -68,14 +71,20 @@ def index():
     # 비취 그림(다이아 → 곡옥)
     t=one(t,'<path d="M6 3h12l5 7-11 12L1 10z" fill="#5fd8f5"/><path d="M6 3l6 7 6-7M1 10h22M12 10v12" fill="none" stroke="#d9f8ff" stroke-width="1.4"/>','<path d="M12 1.500a10.500 10.500 0 1 0 .1 0zM12 8a4 4 0 1 1-.1 0z" fill="#3fb08a" fill-rule="evenodd"/><path d="M12 3.500a8.500 8.500 0 0 0-8 6" fill="none" stroke="#d8fbe8" stroke-width="1.600" stroke-linecap="round"/>',None)
     t=one(t,'<path d="M8 14.5V9l2 1.8L12 7l2 3.8L16 9v5.5z" fill="#7a4c12"/>','<path d="M9 8.400h6v6H9z" fill="#5a3410"/>',None)
+    t=one(t,"k=document.documentElement.lang==='ko'||LANG==='ko'","k=1")
     t=paint(t)
+    t=re.sub(r'(textContent=`)(.*?)(`)',lambda m:m[1]+css(m[2])+m[3],t,flags=re.S)
+    t=t.replace('#16294a','#1d5f6c')
     t=t.replace('#1c3340','#2c5a60').replace('#2c4c5c','#4a8a8c')
     i=t.rindex('</body>');t=t[:i]+open(H+'/skin.css.html').read()+t[i:]
     return t
 def other(p):
     t=ko(git(p)).replace('castle_','samguk_')
     return paint(t) if p.endswith('.html') else css(t)
-EXTRA={'삼국깃발':('Banners of Three Realms','三国旌旗','三国旌旗'),'삼국깃발 #':('Banners of Three Realms #','三国旌旗 #','三国旌旗 #'),'조운':('Zhao Yun','趙雲','赵云'),'관우':('Guan Yu','関羽','关羽'),'태사자':('Taishi Ci','太史慈','太史慈'),'제갈량':('Zhuge Liang','諸葛亮','诸葛亮'),'감녕':('Gan Ning','甘寧','甘宁'),
+EXTRA={'보급':('Supply','補給','补给'),'보급 상자 +#':('Supply chest +#','補給箱 +#','补给箱 +#'),'청강일섬':('Azure Flash','青釭一閃','青釭一闪'),'청룡 내려베기':('Green Dragon Cleave','青龍斬り下ろし','青龙劈斩'),'수로 잠행':('River Stealth','水路潜行','水路潜行'),'연속 처치!':('Kill streak!','連続撃破！','连续击败！'),'의군에 할 말':('Message to the host','義軍への一言','想对义军说的话'),'남은 적 -#':('Foes left -#','残りの敵 -#','剩余敌人 -#'),'움직임 비교 (시험판)':('Compare motion (test build)','動きの比較（試験版）','动作对比（测试版）'),'새 동작':('New motion','新しい動き','新动作'),'누르면 바뀌어요':('Tap to change','押すと切り替わります','点击切换'),'천천히 보기':('Slow view','ゆっくり見る','慢速查看'),
+'{s} 등용이 열렸어요!':('{s} can now join you!','{s}を登用できます！','现在可以登用{s}！'),'{s} 등용까지 얼마 안 남았어요. 레벨 #만 더 올리면 열려요':('{s} will join soon. # more levels to go','{s}の登用まであと少し。あとレベル#で開きます','离登用{s}不远了。再升#级解锁'),'{s} 등용까지 얼마 안 남았어요. 토벌 #단계를 더 넘으면 열려요':('{s} will join soon. Clear # more raid stages','{s}の登用まであと少し。討伐あと#段階です','离登用{s}不远了。再通过#阶讨伐'),
+'다음 등용은 {s}. {s}':('Next to join is {s1}. {s2}','次の登用は{s1}。{s2}','下一位是{s1}。{s2}'),'등용을 다 여셨네요. 부러워요!':("You have every general. I'm jealous!",'武将が全員そろいましたね。羨ましい！','武将全齐了，真羡慕！'),
+'삼국깃발':('Banners of Three Realms','三国旌旗','三国旌旗'),'삼국깃발 #':('Banners of Three Realms #','三国旌旗 #','三国旌旗 #'),'조운':('Zhao Yun','趙雲','赵云'),'관우':('Guan Yu','関羽','关羽'),'태사자':('Taishi Ci','太史慈','太史慈'),'제갈량':('Zhuge Liang','諸葛亮','诸葛亮'),'감녕':('Gan Ning','甘寧','甘宁'),
 '조운으로 정하기':('Choose Zhao Yun','趙雲に決める','选择赵云'),'태사자로 정하기':('Choose Taishi Ci','太史慈に決める','选择太史慈'),'제갈량으로 정하기':('Choose Zhuge Liang','諸葛亮に決める','选择诸葛亮'),
 '등용하기':('Switch','登用する','登用'),'등용 고르기':('Choose a general','武将を選ぶ','选择武将'),'{s} 등용':('{s}','{s}登用','登用{s}'),'{s} 등용!':('{s} joins!','{s}を登用！','登用{s}！'),'첫 등용!':('First new general!','初めての登用！','首次登用！'),'등용 도감':('General codex','武将図鑑','武将图鉴'),
 '여포 토벌 가기':('Go face Lü Bu','呂布討伐へ','前往讨伐吕布'),'의군 → 여포 토벌':('Host → Lü Bu raid','義軍 → 呂布討伐','义军 → 讨伐吕布'),'구멍난전포':('TornCloak','穴あき戦袍','破洞战袍'),'세력':('Power','勢力','势力')}

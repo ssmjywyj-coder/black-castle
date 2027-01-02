@@ -19,7 +19,7 @@ def merged(pkg,w,out,chars,sets='korean|latin'):
     m.flavor='woff2';m.save(out);print(pkg,len(tmp),os.path.getsize(out),'없는 글자',len(left),''.join(map(chr,sorted(left)))[:80])
 tx=''
 for f in ['index.html','story.html','assets/cine.js','privacy.html','terms.html','support.html']: tx+=open(R+f).read()
-ks=set(c for c in tx if '가'<=c<='힣' or 0x20<=ord(c)<0x7f or c in '·…“”‘’→←↑↓▲▼▸▾★☆＋✓°×÷—–△▽●○■□')
+ks=set(c for c in tx if '가'<=c<='힣' or 0x20<=ord(c)<0x7f or c in '·…“”‘’→←↑↓▲▼▸▾★☆＋✓°×÷—–△▽●○■□üÜéŌōūū')
 # 이름 칸에 쓰는 흔한 한글 2350자
 for a in range(0xB0,0xC9):
     for b in range(0xA1,0xFF):
