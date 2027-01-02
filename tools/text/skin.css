@@ -1,0 +1,7 @@
+/* 그믐방울 화면 옷: 뇌록 먹판, 한지 글자, 단청 띠 */
+:root{--dan:repeating-linear-gradient(90deg,#a8371f 0 10px,#e8d9b0 10px 12px,#2f6a58 12px 22px,#e8d9b0 22px 24px,#1f4a63 24px 34px,#e8d9b0 34px 36px,#c9973f 36px 42px,#e8d9b0 42px 44px)}
+.go,.buy.gold,#obN,.y{border-radius:14px 4px 14px 4px!important}
+.go{background:linear-gradient(180deg,#c24a2c,#8f2f1c)!important;border:2px solid #e8d9b0!important;box-shadow:0 0 0 3px #17463b,0 6px 18px #000a!important;color:#fff6e0!important;clip-path:none!important}
+#pan::before,#pop>div::before{content:"";display:block;height:5px;background:var(--dan);border-radius:2px}
+#hd::after{content:"";display:block;height:4px;margin-top:8px;background:var(--dan)}
+html:lang(en) .over.ti h1{background-image:url(assets/logo_en.webp)!important}html:lang(ja) .over.ti h1{background-image:url(assets/logo_ja.webp)!important}html:lang(zh-Hans) .over.ti h1{background-image:url(assets/logo_zh.webp)!important}
