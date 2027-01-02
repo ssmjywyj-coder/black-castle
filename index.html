@@ -25,7 +25,7 @@ body::before{content:'';position:fixed;z-index:5;left:0;right:0;top:0;height:0;b
 <!-- 출처
   · 게임 코드: 같은 대표의 방치형 게임(저장소 black-castle, rank-game 가지 7283e24)을 복사해서 고침. 저장 이름은 따로 써요
   · 인물 몸: MakeHuman 기본 인체 (CC0 1.0). 갓·전립·투구·옷·동작은 직접 만듦
-  · 글꼴: 고운바탕, 연성체(로고) (SIL OFL 1.1), 쓰는 글자만 추림
+  · 글꼴: 갈무리(Galmuri), 연성체(로고) (SIL OFL 1.1), 쓰는 글자만 추림
   · 그림·무늬·요괴: 직접 만듦 (tools/art) -->
 <style>
 :root{color-scheme:dark;--back:#0c1412;--surface:#1a2c28;--edge:#43584f;--muted:#96b9ad;--cream:#e9e4d6;--green:#7cb69d;--gold:#85bfa6;--red:#c6492d}
@@ -682,6 +682,7 @@ body.sg:has(#rsv:not([hidden])) #gm{visibility:hidden}
 #pan::before,#pop>div::before{content:"";display:block;height:4px;background:var(--dan)}
 #hd::after{content:"";display:block;height:4px;margin-top:8px;background:var(--dan)}
 html:lang(en) .over.ti h1{background-image:url(assets/logo_en.webp)!important}html:lang(ja) .over.ti h1{background-image:url(assets/logo_ja.webp)!important}html:lang(zh-Hans) .over.ti h1{background-image:url(assets/logo_zh.webp)!important}
+html:lang(en) #nav button{font-size:10.5px!important;letter-spacing:-.04em;white-space:nowrap;padding-left:0!important;padding-right:0!important}
 </style>
 <script type="module">
 import * as THREE from 'three';

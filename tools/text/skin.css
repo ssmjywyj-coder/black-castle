@@ -7,3 +7,4 @@
 #pan::before,#pop>div::before{content:"";display:block;height:4px;background:var(--dan)}
 #hd::after{content:"";display:block;height:4px;margin-top:8px;background:var(--dan)}
 html:lang(en) .over.ti h1{background-image:url(assets/logo_en.webp)!important}html:lang(ja) .over.ti h1{background-image:url(assets/logo_ja.webp)!important}html:lang(zh-Hans) .over.ti h1{background-image:url(assets/logo_zh.webp)!important}
+html:lang(en) #nav button{font-size:10.5px!important;letter-spacing:-.04em;white-space:nowrap;padding-left:0!important;padding-right:0!important}

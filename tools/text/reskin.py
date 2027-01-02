@@ -166,7 +166,7 @@ IX=IX[:jb]+seg+IX[je:]
 IX=re.sub(r'<!-- 출처\(복사해서 고침.*?-->','''<!-- 출처
   · 게임 코드: 같은 대표의 방치형 게임(저장소 black-castle, rank-game 가지 7283e24)을 복사해서 고침. 저장 이름은 따로 써요
   · 인물 몸: MakeHuman 기본 인체 (CC0 1.0). 갓·전립·투구·옷·동작은 직접 만듦
-  · 글꼴: 고운바탕, 연성체(로고) (SIL OFL 1.1), 쓰는 글자만 추림
+  · 글꼴: 갈무리(Galmuri), 연성체(로고) (SIL OFL 1.1), 쓰는 글자만 추림
   · 그림·무늬·요괴: 직접 만듦 (tools/art) -->''',IX,flags=re.S)
 # 망가진 저장이 있어도 켜지게: 숫자 자리에 숫자가 아니거나 비어 있는 칸은 새 값으로 (바탕에도 있는 오류)
 IX=sub(IX,"if(o&&o.v===1){Object.assign(I,o)","if(o&&o.v===1){{const f=fresh();for(const k in f)if(k in o&&(typeof f[k]==='number'&&!Number.isFinite(o[k])||f[k]&&typeof f[k]==='object'&&(!o[k]||typeof o[k]!=='object'||Array.isArray(f[k])!==Array.isArray(o[k]))))delete o[k];for(const k of['s','max'])if(k in o)o[k]=Math.max(1,Math.floor(+o[k]||1));if('lv' in o)o.lv=Math.max(1,Math.floor(+o.lv||1))}Object.assign(I,o)")

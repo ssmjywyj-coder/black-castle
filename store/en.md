@@ -20,7 +20,7 @@ Your order hunts for you, and rewards build up while you rest.
 Blade Guard, Tiger Hunter, Hornbow Archer, Talisman Caster and Night Walker. Shift between them at any time.
 
 ■ Folktale creatures, newly drawn
-Horned goblins, the nine-tailed fox, the iron-eating Bulgasari, imugi serpents and the red Gangcheori, in ink lines inspired by Korean folk painting.
+Horned goblins, the nine-tailed fox, the iron-eating Bulgasari, imugi serpents and the red Gangcheori, in original pixel art with Korean dancheong colors.
 
 ■ Ward Battles
 Orders compete over three sotdae. All opponents are computer controlled.
@@ -36,4 +36,4 @@ Follow the tale of the seven lost bells and the Moonless Bell.
 - The country, orders and people are fictional.
 
 ## 검색어 (100자 안)
-korean,folklore,goblin,fox,joseon,idle,rpg,exorcist,talisman,folktale,auto,dokkaebi
+korean,folklore,goblin,fox,joseon,idle,rpg,exorcist,talisman,folktale,pixel,dokkaebi
